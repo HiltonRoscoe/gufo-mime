@@ -1,0 +1,1424 @@
+
+<!DOCTYPE html>
+
+
+
+
+
+
+
+<html data-bs-theme="auto" lang="en">
+    <head>
+        
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>
+            
+                RFC 2854 - The &#x27;text/html&#x27; Media Type
+            
+        </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://static.ietf.org/fonts/inter/import.css" rel="stylesheet">
+        <link href="https://static.ietf.org/fonts/noto-sans-mono/import.css" rel="stylesheet">
+        
+            <link rel="stylesheet" href="https://static.ietf.org/dt/12.85.1/ietf/css/document_html_referenced.css">
+            
+            <script type="module" crossorigin="" src="https://static.ietf.org/dt/12.85.1/assets/embedded-7d6f2e23.js"></script>
+<link href="https://static.ietf.org/dt/12.85.1/assets/create-pinia-singleton-b0487d27.js" type="text/javascript" crossorigin="anonymous" rel="modulepreload" as="script" />
+<link href="https://static.ietf.org/dt/12.85.1/assets/Scrollbar-6176ce40.js" type="text/javascript" crossorigin="anonymous" rel="modulepreload" as="script" />
+            <script src="https://static.ietf.org/dt/12.85.1/ietf/js/document_html.js"></script>
+            <script src="https://static.ietf.org/dt/12.85.1/ietf/js/theme.js"></script>
+        
+        <link rel="alternate" type="application/atom+xml" title="Document changes" href="/feed/document-changes/rfc2854/">
+        <meta name="description"
+            
+                content="The &#x27;text/html&#x27; Media Type (RFC 2854, )"
+            >
+        
+
+<link rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://static.ietf.org/dt/12.85.1/ietf/images/ietf-logo-nor-180.png">
+<link rel="icon"
+      sizes="32x32"
+      href="https://static.ietf.org/dt/12.85.1/ietf/images/ietf-logo-nor-32.png">
+<link rel="icon"
+      sizes="16x16"
+      href="https://static.ietf.org/dt/12.85.1/ietf/images/ietf-logo-nor-16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon"
+      href="https://static.ietf.org/dt/12.85.1/ietf/images/ietf-logo-nor-mask.svg"
+      color="#ffffff">
+<meta name="msapplication-TileColor"
+      content="#ffffff">
+<meta name="theme-color"
+      content="#ffffff">
+        
+
+
+
+
+<meta property="og:title" content="RFC 2854: The &#x27;text/html&#x27; Media Type">
+<meta property="og:url" content="https://datatracker.ietf.org/doc/html/rfc2854">
+
+
+<link rel="canonical" href="https://www.rfc-editor.org/info/rfc2854/">
+
+<meta property="og:site_name" content="IETF Datatracker">
+<meta property="og:description" content="This document summarizes the history of HTML development, and defines the &quot;text/html&quot; MIME type by pointing to the relevant W3C recommendations. This memo provides information for the Internet community.">
+<meta property="og:type" content="article">
+
+<meta property="article:section" content="Individual Internet-Draft">
+
+<meta property="article:author" content="Daniel W. Connolly">
+<meta property="article:author" content="Larry M Masinter">
+
+
+
+        
+        <style>
+            
+            .diff-form .select2-selection__rendered {
+                direction: rtl;
+                text-align: left;
+            }
+        </style>
+    </head>
+    <body>
+        
+        <noscript><iframe class="status" title="Site status" src="/status/latest"></iframe></noscript>
+<div class="vue-embed" data-component="Status"></div>
+        <div class="btn-toolbar sidebar-toolbar position-fixed top-0 end-0 m-2 m-lg-3 d-print-none">
+            <div class="dropdown">
+                <button class="btn btn-outline-secondary btn-sm me-1 dropdown-toggle d-flex align-items-center"
+                    id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown"
+                    aria-label="Toggle theme">
+                        <i class="theme-icon-active bi bi-circle-half"></i>
+                </button>
+
+                <ul class="dropdown-menu" aria-labelledby="bd-theme">
+                    <li>
+                        <button type="button" class="dropdown-item d-flex align-items-center"
+                            data-bs-theme-value="light" aria-pressed="false">
+                            <i class="me-2 opacity-50 theme-icon bi bi-sun-fill"></i>
+                            Light<i class="bi bi-check2 ms-auto d-none"></i>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="dropdown-item d-flex align-items-center"
+                            data-bs-theme-value="dark" aria-pressed="false">
+                            <i class="me-2 opacity-50 theme-icon bi bi-moon-stars-fill"></i>
+                            Dark<i class="bi bi-check2 ms-auto d-none"></i>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="dropdown-item d-flex align-items-center active"
+                            data-bs-theme-value="auto" aria-pressed="true">
+                            <i class="me-2 opacity-50 theme-icon bi bi-circle-half"></i>
+                            Auto<i class="bi bi-check2 ms-auto d-none"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            <button class="btn btn-outline-secondary btn-sm sidebar-toggle"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#sidebar"
+                    aria-expanded="true"
+                    aria-controls="sidebar"
+                    aria-label="Toggle metadata sidebar"
+                    title="Toggle metadata sidebar">
+            <i class="bi bi-arrow-bar-left sidebar-shown"></i>
+            <i class="bi bi-arrow-bar-right sidebar-collapsed"></i>
+            </button>
+        </div>
+        <nav class="navbar bg-light-subtle px-1 fixed-top d-print-none d-md-none">
+            <a class="nav-link ps-1"
+               href="/doc/rfc2854/">
+                
+                    RFC 2854
+                
+                <br class="d-sm-none">
+
+                <span class="ms-sm-3 badge rounded-pill badge-inf">
+                    
+                        Informational
+                    
+                </span>
+            </a>
+            <button class="navbar-toggler p-1"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#docinfo-collapse"
+                    aria-controls="docinfo-collapse"
+                    aria-expanded="false"
+                    aria-label="Show document information">
+                <span class="navbar-toggler-icon small"></span>
+            </button>
+            <div class="navbar-nav navbar-nav-scroll overscroll-none collapse pt-1" id="docinfo-collapse">
+                <div class="bg-light-subtle p-0">
+                    <table class="table table-sm table-borderless small">
+                        <tbody class="meta align-top">
+                            <tr>
+                                <th scope="row"></th>
+                                <th scope="row">Title</th>
+                                <td class="edit"></td>
+                                <td>The &#x27;text/html&#x27; Media Type</td>
+                            </tr>
+                        </tbody>
+                        
+
+
+
+
+
+
+
+<tbody class="meta align-top ">
+    <tr>
+        <th scope="row">Document</th>
+        <th scope="row">Document type</th>
+        <td class="edit"></td>
+        <td>
+            
+
+
+
+
+
+<span class="text-success">RFC
+    
+    - Informational
+    
+</span>
+
+            
+                
+                    <br>June 2000
+                
+                <br>
+                
+                
+                    <a class="btn btn-sm btn-warning"
+                       title="Click to report an error in the document."
+                       href="https://www.rfc-editor.org/errata.php#reportnew"
+                       target="_blank">
+                        Report errata
+                    </a>
+                
+                
+                
+                
+                <div>Obsoletes <a href="/doc/html/rfc1980" title="A Proposed Extension to HTML : Client-Side Image Maps">RFC 1980</a>, <a href="/doc/html/rfc1867" title="Form-based File Upload in HTML">RFC 1867</a>, <a href="/doc/html/rfc1942" title="HTML Tables">RFC 1942</a>, <a href="/doc/html/rfc1866" title="Hypertext Markup Language - 2.0">RFC 1866</a>, <a href="/doc/html/rfc2070" title="Internationalization of the Hypertext Markup Language">RFC 2070</a></div>
+                
+                
+                
+                
+                    <div>
+                        Was
+                        <a href="/doc/draft-connolly-text-html/01/">draft-connolly-text-html</a>
+                        (individual)
+                    </div>
+                
+            
+            
+            
+                
+
+
+
+
+    	
+        <div class="alert alert-warning small p-2 mt-2" role="alert">
+            This RFC is labeled as "Legacy"; it was published before a formal source was recorded.
+            This RFC is <strong>not endorsed by the IETF</strong> and has <strong>no formal standing</strong> in the
+            <a href="/doc/rfc2026/">IETF standards process</a>.
+        </div>
+    
+
+
+            
+        </td>
+    </tr>
+    
+        <tr>
+            <td></td>
+            <th scope="row">Select version</th>
+            <td class="edit"></td>
+            <td>
+                
+
+
+
+    <ul class="revision-list pagination pagination-sm text-center flex-wrap my-0">
+        
+            
+            
+                
+                    <li class="page-item">
+                        <a class="page-link"
+                        href="/doc/html/draft-connolly-text-html-01"
+                        rel="nofollow">
+                            01
+                        </a>
+                    </li>
+                
+            
+            
+            <li class="page-item rfc active">
+                <a class="page-link"
+                href="/doc/html/rfc2854">
+                    RFC 2854
+                </a>
+            </li>
+        
+    </ul>
+
+            </td>
+        </tr>
+        
+            <tr>
+                <td></td>
+                <th scope="row">Compare versions</th>
+                <td class="edit"></td>
+                <td>
+                    
+
+
+
+<form class="form-horizontal diff-form"
+      action="https://author-tools.ietf.org/iddiff"
+      method="get"
+      target="_blank">
+
+            <select class="form-select form-select-sm mb-1 select2-field"
+                    data-max-entries="1"
+                    data-width="resolve"
+                    data-allow-clear="false"
+                    data-minimum-input-length="0"
+                    aria-label="From revision"
+                    name="url1">
+                
+                    <option value="rfc2854">
+                        RFC 2854
+                        
+                    </option>
+                
+                    <option value="draft-connolly-text-html-01" selected>
+                        draft-connolly-text-html-01
+                        
+                    </option>
+                
+                    <option value="draft-connolly-text-html-00">
+                        draft-connolly-text-html-00
+                        
+                    </option>
+                
+                
+            </select>
+
+            <select class="form-select form-select-sm mb-1 select2-field"
+                    data-max-entries="1"
+                    data-width="resolve"
+                    data-allow-clear="false"
+                    data-minimum-input-length="0"
+                    aria-label="To revision"
+                    name="url2">
+                
+                    <option value="rfc2854" selected>
+                        RFC 2854
+                        
+                    </option>
+                
+                    <option value="draft-connolly-text-html-01">
+                        draft-connolly-text-html-01
+                        
+                    </option>
+                
+                    <option value="draft-connolly-text-html-00">
+                        draft-connolly-text-html-00
+                        
+                    </option>
+                
+                
+            </select>
+
+            <button type="submit"
+                    class="btn btn-primary btn-sm"
+                    value="--html"
+                    name="difftype">
+                Side-by-side
+            </button>
+            
+            <button type="submit"
+                    class="btn btn-primary btn-sm"
+                    value="--hwdiff"
+                    name="difftype">
+                Inline
+            </button>
+
+
+</form>
+
+                </td>
+            </tr>
+        
+    
+    <tr>
+        <td></td>
+        <th scope="row">Authors</th>
+        <td class="edit">
+            
+        </td>
+        <td>
+            
+            
+                <span ><a 
+           title="Datatracker profile of Daniel W. Connolly"
+            href="/person/connolly@w3.org" >D. Connolly</a> <a 
+               href="mailto:connolly%40w3.org"
+               aria-label="Compose email to connolly@w3.org"
+               title="Compose email to connolly@w3.org">
+                <i class="bi bi-envelope"></i></a></span>,
+            
+                <span ><a 
+           title="Datatracker profile of Larry M Masinter"
+            href="/person/lmm@acm.org" >L. Masinter</a> <a 
+               href="mailto:lmm%40acm.org"
+               aria-label="Compose email to lmm@acm.org"
+               title="Compose email to lmm@acm.org">
+                <i class="bi bi-envelope"></i></a></span>
+            
+            
+                <br>
+                <a class="btn btn-primary btn-sm mt-1" href="mailto:rfc2854@ietf.org?subject=rfc2854" title="Send email to the document authors">Email authors</a>
+            
+        </td>
+    </tr>
+    
+    
+    <tr>
+        <td></td>
+        <th scope="row">
+            RFC stream
+        </th>
+        <td class="edit">
+            
+        </td>
+        <td >
+            
+                
+                
+                    
+                        Legacy
+                    
+                
+                
+            
+        </td>
+    </tr>
+    
+    <tr>
+        <td></td>
+        <th scope="row">
+            Other formats
+        </th>
+        <td class="edit">
+        </td>
+        <td>
+            
+                
+    <div class="buttonlist">
+    
+        
+        <a class="btn btn-primary btn-sm"
+          
+          target="_blank"
+          href="https://www.rfc-editor.org/rfc/rfc2854.txt">
+            
+                <i class="bi bi-file-text"></i> txt
+            
+        </a>
+        
+    
+        
+        <a class="btn btn-primary btn-sm"
+          
+          target="_blank"
+          href="https://www.rfc-editor.org/rfc/rfc2854.html">
+            
+                <i class="bi bi-file-code"></i> html
+            
+        </a>
+        
+    
+        
+    
+        
+        <a class="btn btn-primary btn-sm"
+          
+          target="_blank"
+          href="/doc/rfc2854/bibtex/">
+            
+                <i class="bi bi-file-ruled"></i> bibtex
+            
+        </a>
+        
+    
+</div>
+
+            
+        </td>
+    </tr>
+    
+    
+        
+    
+</tbody>
+                        <tr>
+                            <th scope="row"></th>
+                            <th scope="row"></th>
+                            <td class="edit"></td>
+                            <td>
+                                <a class="btn btn-sm btn-warning mb-3"
+                                target="_blank"
+                                href="https://github.com/ietf-tools/datatracker/issues/new/choose">
+                                    Report a bug
+                                    <i class="bi bi-bug"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </nav>
+        <div class="row g-0">
+            <div class="col-md-9 d-flex justify-content-center lh-sm"
+                 data-bs-spy="scroll"
+                 data-bs-target="#toc-nav"
+                 data-bs-smooth-scroll="true"
+                 tabindex="0"
+                 id="content">
+                
+                    <div class="rfcmarkup">
+                        <br class="noprint">
+                        <!-- [html-validate-disable-block attr-quotes, void-style, element-permitted-content, heading-level -- FIXME: rfcmarkup/rfc2html generates HTML with issues] -->
+                        <div class="rfcmarkup"><pre>Network Working Group                                        D. Connolly
+Request for Comments: 2854               World Wide Web Consortium (W3C)
+Obsoletes: <a href="/doc/html/rfc2070">2070</a>, <a href="/doc/html/rfc1980">1980</a>, <a href="/doc/html/rfc1942">1942</a>, <a href="/doc/html/rfc1867">1867</a>, <a href="/doc/html/rfc1866">1866</a>                      L. Masinter
+Category: Informational                                             AT&amp;T
+                                                               June 2000
+
+
+                       <h1>The &#x27;text/html&#x27; Media Type</h1>
+
+Status of this Memo
+
+   This memo provides information for the Internet community.  It does
+   not specify an Internet standard of any kind.  Distribution of this
+   memo is unlimited.
+
+Copyright Notice
+
+   Copyright (C) The Internet Society (2000).  All Rights Reserved.
+
+Abstract
+
+   This document summarizes the history of HTML development, and defines
+   the &quot;text/html&quot; MIME type by pointing to the relevant W3C
+   recommendations; it is intended to obsolete the previous IETF
+   documents defining HTML, including <a href="/doc/html/rfc1866">RFC 1866</a>, <a href="/doc/html/rfc1867">RFC 1867</a>, <a href="/doc/html/rfc1980">RFC 1980</a>, <a href="/doc/html/rfc1942">RFC</a>
+   <a href="/doc/html/rfc1942">1942</a> and <a href="/doc/html/rfc2070">RFC 2070</a>, and to remove HTML from IETF Standards Track.
+
+   This document was prepared at the request of the W3C HTML working
+   group. Please send comments to www-html@w3.org, a public mailing list
+   with archive at &lt;<a href="http://lists.w3.org/Archives/Public/www-html/">http://lists.w3.org/Archives/Public/www-html/</a>&gt;.
+
+<h2><a class="selflink" id="section-1" href="#section-1">1</a>. Introduction and background</h2>
+
+   HTML has been in use in the World Wide Web information infrastructure
+   since 1990, and specified in various informal documents.  The
+   text/html media type was first officially defined by the IETF HTML
+   working group in 1995 in [<a href="#ref-HTML20" title="&quot;Hypertext Markup Language - 2.0&quot;">HTML20</a>]. Extensions to HTML were proposed
+   in [<a href="#ref-HTML30" title="&quot;HyperText Markup Language Specification Version 3.0&quot;">HTML30</a>], [<a href="#ref-UPLOAD" title="&quot;Form-based File Upload in HTML&quot;">UPLOAD</a>], [<a href="#ref-TABLES" title="&quot;HTML Tables&quot;">TABLES</a>], [<a href="#ref-CLIMAPS" title="&quot;A Proposed Extension to HTML: Client-Side Image Maps&quot;">CLIMAPS</a>], and [<a href="#ref-I18N" title="&quot;Internationalization of the Hypertext Markup Language&quot;">I18N</a>].
+
+   The IETF HTML working group closed Sep 1996, and work on defining
+   HTML moved to the World Wide Web Consortium (W3C). The proposed
+   extensions were incorporated to some extent in [<a href="#ref-HTML32" title="&quot;HTML 3.2 Reference Specification&quot;">HTML32</a>], and to a
+   larger extent in [<a href="#ref-HTML40" title="&quot;HTML 4.0 Specification&quot;">HTML40</a>]. The definition of multipart/form-data from
+   [<a href="#ref-UPLOAD" title="&quot;Form-based File Upload in HTML&quot;">UPLOAD</a>] was described in [<a href="#ref-FORMDATA" title="&quot;Returning Values from Forms: multipart/form-data&quot;">FORMDATA</a>]. In addition, a reformulation of
+   HTML 4.0 in XML 1.0[XHTML1] was developed.
+
+
+
+
+
+
+<span class="grey">Connolly &amp; Masinter          Informational                      [Page 1]</span></pre>
+<pre class="newpage"><hr class="noprint" id="page-2"><span class="grey"><a href="/doc/html/rfc2854">RFC 2854</a>               The &#x27;text/html&#x27; Media Type              June 2000</span>
+
+
+   [<a id="ref-HTML32">HTML32</a>] notes &quot;This specification defines HTML version 3.2. HTML 3.2
+   aims to capture recommended practice as of early &#x27;96 and as such to
+   be used as a replacement for HTML 2.0 (<a href="/doc/html/rfc1866">RFC 1866</a>).&quot;  Subsequent
+   specifications for HTML describe the differences in each version.
+
+   In addition to the development of standards, a wide variety of
+   additional extensions, restrictions, and modifications to HTML were
+   popularized by NCSA&#x27;s Mosaic system and subsequently by the
+   competitive implementations of Netscape Navigator and Microsoft
+   Internet Explorer; these extensions are documented in numerous books
+   and online guides.
+
+<h2><a class="selflink" id="section-2" href="#section-2">2</a>. Registration of MIME media type text/html</h2>
+
+   MIME media type name:      text
+   MIME subtype name:         html
+   Required parameters:       none
+   Optional parameters:
+
+      charset
+         The optional parameter &quot;charset&quot; refers to the character
+         encoding used to represent the HTML document as a sequence of
+         bytes. Any registered IANA charset may be used, but UTF-8 is
+         preferred.  Although this parameter is optional, it is strongly
+         recommended that it always be present. See <a href="#section-6">Section 6</a> below for
+         a discussion of charset default rules.
+
+      Note that [<a href="#ref-HTML20" title="&quot;Hypertext Markup Language - 2.0&quot;">HTML20</a>] included an optional &quot;level&quot; parameter; in
+      practice, this parameter was never used and has been removed from
+      this specification.  [<a href="#ref-HTML30" title="&quot;HyperText Markup Language Specification Version 3.0&quot;">HTML30</a>] also suggested a &quot;version&quot;
+      parameter; in practice, this parameter also was never used and has
+      been removed from this specification.
+
+   Encoding considerations:
+      See <a href="#section-4">Section 4</a> of this document.
+
+   Security considerations:
+      See <a href="#section-7">Section 7</a> of this document.
+
+   Interoperability considerations:
+      HTML is designed to be interoperable across the widest possible
+      range of platforms and devices of varying capabilities.  However,
+      there are contexts (platforms of limited display capability, for
+      example) where not all of the capabilities of the full HTML
+      definition are feasible. There is ongoing work to develop both a
+      modularization of HTML and a set of profiling capabilities to
+      identify and negotiate restricted (and extended) capabilities.
+
+
+
+
+<span class="grey">Connolly &amp; Masinter          Informational                      [Page 2]</span></pre>
+<pre class="newpage"><hr class="noprint" id="page-3"><span class="grey"><a href="/doc/html/rfc2854">RFC 2854</a>               The &#x27;text/html&#x27; Media Type              June 2000</span>
+
+
+      Due to the long and distributed development of HTML, current
+      practice on the Internet includes a wide variety of HTML variants.
+      Implementors of text/html interpreters must be prepared to be
+      &quot;bug-compatible&quot; with popular browsers in order to work with many
+      HTML documents available the Internet.
+
+      Typically, different versions are distinguishable by the DOCTYPE
+      declaration contained within them, although the DOCTYPE
+      declaration itself is sometimes omitted or incorrect.
+
+   Published specification:
+      The text/html media type is now defined by W3C Recommendations;
+      the latest published version is [<a href="#ref-HTML401" title="&quot;HTML 4.01 Specification&quot;">HTML401</a>].  In addition, [<a href="#ref-XHTML1" title="&quot;XHTML 1.0: The Extensible HyperText Markup Language: A Reformulation of HTML 4 in XML 1.0&quot;">XHTML1</a>]
+      defines a profile of use of XHTML which is compatible with HTML
+      4.01 and which may also be labeled as text/html.
+
+   Applications which use this media type:
+      The first and most common application of HTML is the World Wide
+      Web; commonly, HTML documents contain URI references [<a href="#ref-URI" title="&quot;Uniform Resource Identifiers (URI): Generic Syntax&quot;">URI</a>] to
+      other documents and media to be retrieved using the HTTP protocol
+      [<a href="#ref-HTTP" title="&quot;Hypertext Transfer Protocol -- HTTP/1.1&quot;">HTTP</a>]. Many gateway applications provide HTML-based interfaces to
+      other underlying complex services. Numerous other applications now
+      also use HTML as a convenient platform-independent multimedia
+      document representation.
+
+   Additional information:
+
+      Magic number:
+         There is no single initial string that is always present for
+         HTML files. However, <a href="#section-5">Section 5</a> below gives some guidelines for
+         recognizing HTML files.
+
+      File extension:
+         The file extensions &#x27;html&#x27; or &#x27;htm&#x27; are commonly used, but
+         other extensions denoting file formats for preprocessing are
+         also common.
+
+      Macintosh File Type code: TEXT
+
+   Person &amp; email address to contact for further information:
+      Dan Connolly &lt;connolly@w3.org&gt;
+      Larry Masinter &lt;lmm@acm.org&gt;
+
+
+
+
+
+
+
+
+
+<span class="grey">Connolly &amp; Masinter          Informational                      [Page 3]</span></pre>
+<pre class="newpage"><hr class="noprint" id="page-4"><span class="grey"><a href="/doc/html/rfc2854">RFC 2854</a>               The &#x27;text/html&#x27; Media Type              June 2000</span>
+
+
+   Intended usage: COMMON
+
+   Author/Change controller:
+      The HTML specification is a work product of the World Wide Web
+      Consortium&#x27;s HTML Working Group.  The W3C has change control over
+      the HTML specification.
+
+   Further information:
+      HTML has a means of including, by reference via URI, additional
+      resources (image, video clip, applet) within the base document. In
+      order to transfer a complete HTML object and the included
+      resources in a single MIME object, the mechanisms of [<a href="#ref-MHTML" title="&quot;MIME Encapsulation of Aggregate Documents, such as HTML (MHTML)&quot;">MHTML</a>] may
+      be used.
+
+<h2><a class="selflink" id="section-3" href="#section-3">3</a>. Fragment Identifiers</h2>
+
+   The URI specification [<a href="#ref-URI" title="&quot;Uniform Resource Identifiers (URI): Generic Syntax&quot;">URI</a>] notes that the semantics of a fragment
+   identifier (part of a URI after a &quot;#&quot;) is a property of the data
+   resulting from a retrieval action, and that the format and
+   interpretation of fragment identifiers is dependent on the media type
+   of the retrieval result.
+
+   For documents labeled as text/html, the fragment identifier
+   designates the correspondingly named element; any element may be
+   named with the &quot;id&quot; attribute, and A, APPLET, FRAME, IFRAME, IMG and
+   MAP elements may be named with a &quot;name&quot; attribute.  This is described
+   in detail in [<a href="#ref-HTML40" title="&quot;HTML 4.0 Specification&quot;">HTML40</a>] <a href="#section-12">section 12</a>.
+
+<h2><a class="selflink" id="section-4" href="#section-4">4</a>. Encoding considerations</h2>
+
+   Because of the availability within HTML itself for using character
+   entity references, documents that use a wide repertoire of characters
+   may still be represented using the US-ASCII charset and transported
+   without encoding.  However, transport of text/html using a charset
+   other than US-ASCII may require base64 or quoted-printable encoding
+   for 7-bit channels.
+
+   As with all MIME text subtypes, the canonical form of &quot;text/html&quot;
+   must always represent a line break as a sequence of a CR byte value
+   (0x0D) followed by an LF (0x0A) byte value.  Similarly, any
+   occurrence of such a CRLF sequence in &quot;text/html&quot; must represent a
+   line break.  Use of CR byte values and LF byte values outside of line
+   break sequences is also forbidden. This rule applies regardless of
+   the character encoding (&#x27;charset&#x27;) involved.
+
+
+
+
+
+
+
+<span class="grey">Connolly &amp; Masinter          Informational                      [Page 4]</span></pre>
+<pre class="newpage"><hr class="noprint" id="page-5"><span class="grey"><a href="/doc/html/rfc2854">RFC 2854</a>               The &#x27;text/html&#x27; Media Type              June 2000</span>
+
+
+   Note, however, that the HTTP protocol allows the transport of data
+   not in canonical form, and, in particular, with other end-of-line
+   conventions; see [<a href="#ref-HTTP" title="&quot;Hypertext Transfer Protocol -- HTTP/1.1&quot;">HTTP</a>] <a href="#section-3.7.1">section 3.7.1</a>. This exception is commonly
+   used for HTML.
+
+   HTML sent via email is still subject to the MIME restrictions; this
+   is discussed fully in [<a href="#ref-MHTML" title="&quot;MIME Encapsulation of Aggregate Documents, such as HTML (MHTML)&quot;">MHTML</a>] <a href="#section-10">Section 10</a>.
+
+<h2><a class="selflink" id="section-5" href="#section-5">5</a>. Recognizing HTML files</h2>
+
+   Almost all HTML files have the string &quot;&lt;html&quot; or &quot;&lt;HTML&quot; near the
+   beginning of the file.
+
+   Documents conformant to HTML 2.0, HTML 3.2 and HTML 4.0 will start
+   with a DOCTYPE declaration &quot;&lt;!DOCTYPE HTML&quot; near the beginning,
+   before the &quot;&lt;html&quot;. These dialects are case insensitive.  Files may
+   start with white space, comments (introduced by &quot;&lt;!--&quot; ), or
+   processing instructions (introduced by &quot;&lt;?&quot;) prior to the DOCTYPE
+   declaration.
+
+   XHTML documents (optionally) start with an XML declaration which
+   begins with &quot;&lt;?xml&quot; and are required to have a DOCTYPE declaration
+   &quot;&lt;!DOCTYPE html&quot;.
+
+<h2><a class="selflink" id="section-6" href="#section-6">6</a>. Charset default rules</h2>
+
+   The use of an explicit charset parameter is strongly recommended.
+   While [<a href="#ref-MIME" title="&quot;Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types&quot;">MIME</a>] specifies &quot;The default character set, which must be
+   assumed in the absence of a charset parameter, is US-ASCII.&quot;  [<a href="#ref-HTTP" title="&quot;Hypertext Transfer Protocol -- HTTP/1.1&quot;">HTTP</a>]
+   <a href="#section-3.7.1">Section 3.7.1</a>, defines that &quot;media subtypes of the &#x27;text&#x27; type are
+   defined to have a default charset value of &#x27;ISO-8859-1&#x27;&quot;.  <a href="#section-19.3">Section</a>
+   <a href="#section-19.3">19.3</a> of [<a href="#ref-HTTP" title="&quot;Hypertext Transfer Protocol -- HTTP/1.1&quot;">HTTP</a>] gives additional guidelines.  Using an explicit
+   charset parameter will help avoid confusion.
+
+   Using an explicit charset parameter also takes into account that the
+   overwhelming majority of deployed browsers are set to use something
+   else than &#x27;ISO-8859-1&#x27; as the default; the actual default is either a
+   corporate character encoding or character encodings widely deployed
+   in a certain national or regional community. For further
+   considerations, please also see Section 5.2 of [<a href="#ref-HTML40" title="&quot;HTML 4.0 Specification&quot;">HTML40</a>].
+
+
+
+
+
+
+
+
+
+
+
+<span class="grey">Connolly &amp; Masinter          Informational                      [Page 5]</span></pre>
+<pre class="newpage"><hr class="noprint" id="page-6"><span class="grey"><a href="/doc/html/rfc2854">RFC 2854</a>               The &#x27;text/html&#x27; Media Type              June 2000</span>
+
+
+<h2><a class="selflink" id="section-7" href="#section-7">7</a>. Security Considerations</h2>
+
+   [<a href="#ref-HTML401" title="&quot;HTML 4.01 Specification&quot;">HTML401</a>], section B.10, notes various security issues with
+   interpreting anchors and forms in HTML documents.
+
+   In addition, the introduction of scripting languages and interactive
+   capabilities in HTML 4.0 introduced a number of security risks
+   associated with the automatic execution of programs written by the
+   sender but interpreted by the recipient.  User agents executing such
+   scripts or programs must be extremely careful to insure that
+   untrusted software is executed in a protected environment.
+
+<h2><a class="selflink" id="section-8" href="#section-8">8</a>. Authors&#x27; Addresses</h2>
+
+   Daniel W. Connolly
+   World Wide Web Consortium (W3C)
+   MIT Laboratory for Computer Science
+   545 Technology Square
+   Cambridge, MA 02139, U.S.A.
+
+   EMail: connolly@w3.org
+   <a href="http://www.w3.org/People/Connolly/">http://www.w3.org/People/Connolly/</a>
+
+
+   Larry Masinter
+   AT&amp;T
+   75 Willow Road
+   Menlo Park, CA 94025
+
+   EMail: LM@att.com
+   <a href="http://larry.masinter.net">http://larry.masinter.net</a>
+
+<h2><a class="selflink" id="section-9" href="#section-9">9</a>. References</h2>
+
+   [<a id="ref-CLIMAPS">CLIMAPS</a>]  Seidman, J., &quot;A Proposed Extension to HTML: Client-Side
+              Image Maps&quot;, <a href="/doc/html/rfc1980">RFC 1980</a>, August 1996.
+
+   [<a id="ref-FORMDATA">FORMDATA</a>] Masinter, L., &quot;Returning Values from Forms:
+              multipart/form-data&quot;, <a href="/doc/html/rfc2388">RFC 2388</a>, August 1998.
+
+   [<a id="ref-HTML20">HTML20</a>]   Berners-Lee, T. and D. Connolly, &quot;Hypertext Markup
+              Language - 2.0&quot;, <a href="/doc/html/rfc1866">RFC 1866</a>, November 1995.
+
+   [<a id="ref-HTML30">HTML30</a>]   Raggett, D., &quot;HyperText Markup Language Specification
+              Version 3.0&quot;, September 1995.  (Available at
+              &lt;<a href="http://www.w3.org/MarkUp/html3/CoverPage">http://www.w3.org/MarkUp/html3/CoverPage</a>&gt;).
+
+
+
+
+
+<span class="grey">Connolly &amp; Masinter          Informational                      [Page 6]</span></pre>
+<pre class="newpage"><hr class="noprint" id="page-7"><span class="grey"><a href="/doc/html/rfc2854">RFC 2854</a>               The &#x27;text/html&#x27; Media Type              June 2000</span>
+
+
+   [<a id="ref-HTML32">HTML32</a>]   Raggett, D., &quot;HTML 3.2 Reference Specification&quot;, W3C
+              Recomendation, January 1997.
+              Available at &lt;<a href="http://www.w3.org/TR/REC-html32">http://www.w3.org/TR/REC-html32</a>&gt;.
+
+   [<a id="ref-HTML40">HTML40</a>]   Raggett, D., et al., &quot;HTML 4.0 Specification&quot;, W3C
+              Recommendation, December 1997.
+              Available at &lt;<a href="http://www.w3.org/TR/1998/REC-html40-19980424">http://www.w3.org/TR/1998/REC-html40-</a>
+              <a href="http://www.w3.org/TR/1998/REC-html40-19980424">19980424</a>&gt;
+
+   [<a id="ref-HTML401">HTML401</a>]  Raggett, D., et al., &quot;HTML 4.01 Specification&quot;, W3C
+              Recommendation, December 1999.
+              Available at &lt;<a href="http://www.w3.org/TR/html401">http://www.w3.org/TR/html401</a>&gt;.
+
+   [<a id="ref-HTTP">HTTP</a>]     Gettys, J., Fielding, R., Mogul, J., Frystyk, H.,
+              Masinter, L., Leach, P. and T. Berners-Lee, &quot;Hypertext
+              Transfer Protocol -- HTTP/1.1&quot;, <a href="/doc/html/rfc2616">RFC 2616</a>, June 1999.
+
+   [<a id="ref-I18N">I18N</a>]     Yergeau, F., Nicol, G. and M. Duerst,
+              &quot;Internationalization of the Hypertext Markup Language&quot;,
+              <a href="/doc/html/rfc2070">RFC 2070</a>, January 1997.
+
+   [<a id="ref-MHTML">MHTML</a>]    Palme, J., Hotmann, A. and N. Shelness, &quot;MIME
+              Encapsulation of Aggregate Documents, such as HTML
+              (MHTML)&quot;, <a href="/doc/html/rfc2557">RFC 2557</a>, March 1999.
+
+   [<a id="ref-MIME">MIME</a>]     Freed, N. and N. Borenstein, &quot;Multipurpose Internet Mail
+              Extensions (MIME) Part Two: Media Types&quot;, <a href="/doc/html/rfc2046">RFC 2046</a>,
+              November 1996.
+
+   [<a id="ref-TABLES">TABLES</a>]   Raggett, D., &quot;HTML Tables&quot;, <a href="/doc/html/rfc1942">RFC 1942</a>, May 1996.
+
+   [<a id="ref-UPLOAD">UPLOAD</a>]   Nebel, E. and L. Masinter, &quot;Form-based File Upload in
+              HTML&quot;, <a href="/doc/html/rfc1867">RFC 1867</a>, November 1995.
+
+   [<a id="ref-URI">URI</a>]      Berners-Lee, T., Fielding, R. and L. Masinter, &quot;Uniform
+              Resource Identifiers (URI): Generic Syntax&quot;, <a href="/doc/html/rfc2396">RFC 2396</a>,
+              August 1998.
+
+   [<a id="ref-XHTML1">XHTML1</a>]   &quot;XHTML 1.0: The Extensible HyperText Markup Language: A
+              Reformulation of HTML 4 in XML 1.0&quot;, W3C Recommendation,
+              January 2000. Available at &lt;<a href="http://www.w3.org/TR/xhtml1">http://www.w3.org/TR/xhtml1</a>&gt;.
+
+
+
+
+
+
+
+
+
+
+<span class="grey">Connolly &amp; Masinter          Informational                      [Page 7]</span></pre>
+<pre class="newpage"><hr class="noprint" id="page-8"><span class="grey"><a href="/doc/html/rfc2854">RFC 2854</a>               The &#x27;text/html&#x27; Media Type              June 2000</span>
+
+
+<h2><a class="selflink" id="section-10" href="#section-10">10</a>. Full Copyright Statement</h2>
+
+   Copyright (C) The Internet Society (2000).  All Rights Reserved.
+
+   This document and translations of it may be copied and furnished to
+   others, and derivative works that comment on or otherwise explain it
+   or assist in its implementation may be prepared, copied, published
+   and distributed, in whole or in part, without restriction of any
+   kind, provided that the above copyright notice and this paragraph are
+   included on all such copies and derivative works.  However, this
+   document itself may not be modified in any way, such as by removing
+   the copyright notice or references to the Internet Society or other
+   Internet organizations, except as needed for the purpose of
+   developing Internet standards in which case the procedures for
+   copyrights defined in the Internet Standards process must be
+   followed, or as required to translate it into languages other than
+   English.
+
+   The limited permissions granted above are perpetual and will not be
+   revoked by the Internet Society or its successors or assigns.
+
+   This document and the information contained herein is provided on an
+   &quot;AS IS&quot; basis and THE INTERNET SOCIETY AND THE INTERNET ENGINEERING
+   TASK FORCE DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING
+   BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION
+   HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF
+   MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+
+Acknowledgement
+
+   Funding for the RFC Editor function is currently provided by the
+   Internet Society.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Connolly &amp; Masinter          Informational                      [Page 8]
+</pre></div>
+                    </div>
+                
+            </div>
+            <div class="d-print-none col-md-3 bg-light-subtle collapse show" id="sidebar">
+                <div class="position-fixed border-start sidebar overflow-scroll overscroll-none no-scrollbar">
+                    <div class="d-flex flex-column vh-100 pt-2 pt-lg-3 ps-3 pl-md-2 pl-lg-3">
+                        <div>
+                            <a class="btn btn-primary btn-sm" href="/doc/rfc2854/">Datatracker</a>
+                            <p class="fw-bold pt-2">
+                                
+                                    RFC 2854
+                                
+                                <br>
+                                
+
+
+
+
+
+<span class="text-success">RFC
+    
+    - Informational
+    
+</span>
+
+                            </p>
+                        </div>
+                        
+                        <ul class="nav nav-tabs nav-fill small me-2" role="tablist">
+                            <li class="nav-item" role="presentation" title="Document information">
+                                <button class="nav-link px-2"
+                                        id="docinfo-tab"
+                                        data-bs-toggle="tab"
+                                        data-bs-target="#docinfo-tab-pane"
+                                        type="button"
+                                        role="tab"
+                                        aria-controls="docinfo-tab-pane"
+                                        aria-selected="true">
+                                    <i class="bi bi-info-circle"></i><span class="d-none d-md-block d-xl-inline ms-xl-1">Info</span>
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation" title="Table of contents">
+                                <button class="nav-link px-2"
+                                        id="toc-tab"
+                                        data-bs-toggle="tab"
+                                        data-bs-target="#toc-tab-pane"
+                                        type="button"
+                                        role="tab"
+                                        aria-controls="toc-tab-pane"
+                                        aria-selected="false">
+                                    <i class="bi bi-list-ol"></i><span class="d-none d-md-block d-xl-inline ms-xl-1">Contents</span>
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation" title="Preferences">
+                                <button class="nav-link px-2"
+                                        id="pref-tab"
+                                        data-bs-toggle="tab"
+                                        data-bs-target="#pref-tab-pane"
+                                        type="button"
+                                        role="tab"
+                                        aria-controls="pref-tab-pane"
+                                        aria-selected="false">
+                                    <i class="bi bi-gear"></i><span class="d-none d-md-block d-xl-inline ms-xl-1">Prefs</span>
+                                </button>
+                            </li>
+                        </ul>
+                        <div class="overflow-auto tab-content pt-2 me-2">
+                            <div class="tab-pane"
+                                 id="docinfo-tab-pane"
+                                 role="tabpanel"
+                                 aria-labelledby="docinfo-tab"
+                                 tabindex="0">
+                                <table class="table table-sm table-borderless">
+                                    
+
+
+
+
+
+
+
+<tbody class="meta align-top ">
+    <tr>
+        <th scope="row">Document</th>
+        <th scope="row">Document type</th>
+        <td class="edit"></td>
+        <td>
+            
+
+
+
+
+
+<span class="text-success">RFC
+    
+    - Informational
+    
+</span>
+
+            
+                
+                    <br>June 2000
+                
+                <br>
+                
+                
+                    <a class="btn btn-sm btn-warning"
+                       title="Click to report an error in the document."
+                       href="https://www.rfc-editor.org/errata.php#reportnew"
+                       target="_blank">
+                        Report errata
+                    </a>
+                
+                
+                
+                
+                <div>Obsoletes <a href="/doc/html/rfc1980" title="A Proposed Extension to HTML : Client-Side Image Maps">RFC 1980</a>, <a href="/doc/html/rfc1867" title="Form-based File Upload in HTML">RFC 1867</a>, <a href="/doc/html/rfc1942" title="HTML Tables">RFC 1942</a>, <a href="/doc/html/rfc1866" title="Hypertext Markup Language - 2.0">RFC 1866</a>, <a href="/doc/html/rfc2070" title="Internationalization of the Hypertext Markup Language">RFC 2070</a></div>
+                
+                
+                
+                
+                    <div>
+                        Was
+                        <a href="/doc/draft-connolly-text-html/01/">draft-connolly-text-html</a>
+                        (individual)
+                    </div>
+                
+            
+            
+            
+                
+
+
+
+
+    	
+        <div class="alert alert-warning small p-2 mt-2" role="alert">
+            This RFC is labeled as "Legacy"; it was published before a formal source was recorded.
+            This RFC is <strong>not endorsed by the IETF</strong> and has <strong>no formal standing</strong> in the
+            <a href="/doc/rfc2026/">IETF standards process</a>.
+        </div>
+    
+
+
+            
+        </td>
+    </tr>
+    
+        <tr>
+            <td></td>
+            <th scope="row">Select version</th>
+            <td class="edit"></td>
+            <td>
+                
+
+
+
+    <ul class="revision-list pagination pagination-sm text-center flex-wrap my-0">
+        
+            
+            
+                
+                    <li class="page-item">
+                        <a class="page-link"
+                        href="/doc/html/draft-connolly-text-html-01"
+                        rel="nofollow">
+                            01
+                        </a>
+                    </li>
+                
+            
+            
+            <li class="page-item rfc active">
+                <a class="page-link"
+                href="/doc/html/rfc2854">
+                    RFC 2854
+                </a>
+            </li>
+        
+    </ul>
+
+            </td>
+        </tr>
+        
+            <tr>
+                <td></td>
+                <th scope="row">Compare versions</th>
+                <td class="edit"></td>
+                <td>
+                    
+
+
+
+<form class="form-horizontal diff-form"
+      action="https://author-tools.ietf.org/iddiff"
+      method="get"
+      target="_blank">
+
+            <select class="form-select form-select-sm mb-1 select2-field"
+                    data-max-entries="1"
+                    data-width="resolve"
+                    data-allow-clear="false"
+                    data-minimum-input-length="0"
+                    aria-label="From revision"
+                    name="url1">
+                
+                    <option value="rfc2854">
+                        RFC 2854
+                        
+                    </option>
+                
+                    <option value="draft-connolly-text-html-01" selected>
+                        draft-connolly-text-html-01
+                        
+                    </option>
+                
+                    <option value="draft-connolly-text-html-00">
+                        draft-connolly-text-html-00
+                        
+                    </option>
+                
+                
+            </select>
+
+            <select class="form-select form-select-sm mb-1 select2-field"
+                    data-max-entries="1"
+                    data-width="resolve"
+                    data-allow-clear="false"
+                    data-minimum-input-length="0"
+                    aria-label="To revision"
+                    name="url2">
+                
+                    <option value="rfc2854" selected>
+                        RFC 2854
+                        
+                    </option>
+                
+                    <option value="draft-connolly-text-html-01">
+                        draft-connolly-text-html-01
+                        
+                    </option>
+                
+                    <option value="draft-connolly-text-html-00">
+                        draft-connolly-text-html-00
+                        
+                    </option>
+                
+                
+            </select>
+
+            <button type="submit"
+                    class="btn btn-primary btn-sm"
+                    value="--html"
+                    name="difftype">
+                Side-by-side
+            </button>
+            
+            <button type="submit"
+                    class="btn btn-primary btn-sm"
+                    value="--hwdiff"
+                    name="difftype">
+                Inline
+            </button>
+
+
+</form>
+
+                </td>
+            </tr>
+        
+    
+    <tr>
+        <td></td>
+        <th scope="row">Authors</th>
+        <td class="edit">
+            
+        </td>
+        <td>
+            
+            
+                <span ><a 
+           title="Datatracker profile of Daniel W. Connolly"
+            href="/person/connolly@w3.org" >D. Connolly</a> <a 
+               href="mailto:connolly%40w3.org"
+               aria-label="Compose email to connolly@w3.org"
+               title="Compose email to connolly@w3.org">
+                <i class="bi bi-envelope"></i></a></span>,
+            
+                <span ><a 
+           title="Datatracker profile of Larry M Masinter"
+            href="/person/lmm@acm.org" >L. Masinter</a> <a 
+               href="mailto:lmm%40acm.org"
+               aria-label="Compose email to lmm@acm.org"
+               title="Compose email to lmm@acm.org">
+                <i class="bi bi-envelope"></i></a></span>
+            
+            
+                <br>
+                <a class="btn btn-primary btn-sm mt-1" href="mailto:rfc2854@ietf.org?subject=rfc2854" title="Send email to the document authors">Email authors</a>
+            
+        </td>
+    </tr>
+    
+    
+    <tr>
+        <td></td>
+        <th scope="row">
+            RFC stream
+        </th>
+        <td class="edit">
+            
+        </td>
+        <td >
+            
+                
+                
+                    
+                        Legacy
+                    
+                
+                
+            
+        </td>
+    </tr>
+    
+    <tr>
+        <td></td>
+        <th scope="row">
+            Other formats
+        </th>
+        <td class="edit">
+        </td>
+        <td>
+            
+                
+    <div class="buttonlist">
+    
+        
+        <a class="btn btn-primary btn-sm"
+          
+          target="_blank"
+          href="https://www.rfc-editor.org/rfc/rfc2854.txt">
+            
+                <i class="bi bi-file-text"></i> txt
+            
+        </a>
+        
+    
+        
+        <a class="btn btn-primary btn-sm"
+          
+          target="_blank"
+          href="https://www.rfc-editor.org/rfc/rfc2854.html">
+            
+                <i class="bi bi-file-code"></i> html
+            
+        </a>
+        
+    
+        
+    
+        
+        <a class="btn btn-primary btn-sm"
+          
+          target="_blank"
+          href="/doc/rfc2854/bibtex/">
+            
+                <i class="bi bi-file-ruled"></i> bibtex
+            
+        </a>
+        
+    
+</div>
+
+            
+        </td>
+    </tr>
+    
+    
+        
+    
+</tbody>
+                                </table>
+                                <a class="btn btn-sm btn-warning mb-3"
+                                target="_blank"
+                                href="https://github.com/ietf-tools/datatracker/issues/new/choose">
+                                    Report a datatracker bug
+                                    <i class="bi bi-bug"></i>
+                                </a>
+                            </div>
+                            <div class="tab-pane mb-5"
+                                 id="toc-tab-pane"
+                                 role="tabpanel"
+                                 aria-labelledby="toc-tab"
+                                 tabindex="0">
+                                <nav class="nav nav-pills flex-column small" id="toc-nav">
+                                </nav>
+                            </div>
+                            <div class="tab-pane mb-5 small"
+                                 id="pref-tab-pane"
+                                 role="tabpanel"
+                                 aria-labelledby="pref-tab"
+                                 tabindex="0">
+                                <label class="form-label fw-bold mb-2">Show sidebar by default</label>
+                                <div class="btn-group-vertical btn-group-sm d-flex" role="group">
+                                    <input type="radio" class="btn-check" name="sidebar" id="on-radio">
+                                    <label class="btn btn-outline-primary" for="on-radio">Yes</label>
+                                    <input type="radio" class="btn-check" name="sidebar" id="off-radio">
+                                    <label class="btn btn-outline-primary" for="off-radio">No</label>
+                                </div>
+                                <label class="form-label fw-bold mt-4 mb-2">Tab to show by default</label>
+                                <div class="btn-group-vertical btn-group-sm d-flex" role="group">
+                                    <input type="radio" class="btn-check" name="deftab" id="docinfo-radio">
+                                    <label class="btn btn-outline-primary" for="docinfo-radio">
+                                        <i class="bi bi-info-circle me-1"></i>Info
+                                    </label>
+                                    <input type="radio" class="btn-check" name="deftab" id="toc-radio">
+                                    <label class="btn btn-outline-primary" for="toc-radio">
+                                        <i class="bi bi-list-ol me-1"></i>Contents
+                                    </label>
+                                </div>
+                                <label class="form-label fw-bold mt-4 mb-2">HTMLization configuration</label>
+                                <div class="btn-group-vertical btn-group-sm d-flex" role="group">
+                                    <input type="radio" class="btn-check" name="htmlconf" id="txt-radio">
+                                    <label class="btn btn-outline-primary" for="txt-radio" title="This is the traditional HTMLization method.">
+                                        <i class="bi bi-badge-sd me-1"></i>HTMLize the plaintext
+                                    </label>
+                                    <input type="radio" class="btn-check" name="htmlconf" id="html-radio">
+                                    <label class="btn btn-outline-primary" for="html-radio" title="This is the modern HTMLization method.">
+                                        <i class="bi bi-badge-hd me-1"></i>Plaintextify the HTML
+                                    </label>
+                                </div>
+                                <label class="form-label fw-bold mt-4 mb-2" for="ptsize">Maximum font size</label>
+                                <input type="range" class="form-range" min="7" max="16" id="ptsize" oninput="ptdemo.value = ptsize.value">
+                                <label class="form-label fw-bold mt-4 mb-2">Page dependencies</label>
+                                <div class="btn-group-vertical btn-group-sm d-flex" role="group">
+                                    <input type="radio" class="btn-check" name="pagedeps" id="inline-radio">
+                                    <label class="btn btn-outline-primary" for="inline-radio" title="Generate larger, standalone web pages that do not require network access to render.">
+                                        <i class="bi bi-box me-1"></i>Inline
+                                    </label>
+                                    <input type="radio" class="btn-check" name="pagedeps" id="reference-radio">
+                                    <label class="btn btn-outline-primary" for="reference-radio" title="Generate regular web pages that require network access to render.">
+                                        <i class="bi bi-link-45deg me-1"></i>Reference
+                                    </label>
+                                </div>
+                                <label class="form-label fw-bold mt-4 mb-2">Citation links</label>
+                                <div class="btn-group-vertical btn-group-sm d-flex" role="group">
+                                    <input type="radio" class="btn-check" name="reflinks" id="refsection-radio">
+                                    <label class="btn btn-outline-primary" for="refsection-radio" title="Citation links go to the reference section.">
+                                        <i class="bi bi-arrow-clockwise"></i> Go to reference section
+                                    </label>
+                                    <input type="radio" class="btn-check" name="reflinks" id="citation-radio">
+                                    <label class="btn btn-outline-primary" for="citation-radio" title="Citation links go directly to the cited document.">
+                                        <i class="bi bi-link-45deg me-1"></i>Go to linked document
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+<script>
+  var _paq = window._paq || [];
+  
+  _paq.push(['disableCookies']);
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//analytics.ietf.org/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', 7]);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<noscript><p><img src="//analytics.ietf.org/matomo.php?idsite=7" style="border:0;" alt="" /></p></noscript>
+
+    <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67c37797ad71dbd',t:'MTc5NjkwNTM2Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67c37797ad71dbd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

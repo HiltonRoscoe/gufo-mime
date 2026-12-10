@@ -1,0 +1,120 @@
+@prefix mime: <https://hiltonroscoe.com/ns/gufo/mime#> .
+@prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/mime#registration-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/mime#registration> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dc:title "gUFO-MIME registration examples"@en ;
+    rdfs:comment """
+        Individuals for registration trees, suffixes other than +xml, access
+        types, font media types, and the four ABNF naming productions.
+        None of those productions is abnf:hasRule of abnf:rfc5234Language.
+    """@en .
+
+# T5. No owner axiom is false of these productions. They are not linked by abnf:hasRule.
+mime:abnfTypeName a abnf:Rule ;
+    rdfs:label "type-name"@en ;
+    rdfs:comment "The RFC 6838 production for a top-level type name. The character match is recorded."@en .
+mime:abnfSubtypeName a abnf:Rule ;
+    rdfs:label "subtype-name"@en ;
+    rdfs:comment "The RFC 6838 production for a subtype name. The character match is recorded."@en .
+mime:abnfRestrictedName a abnf:Rule ;
+    rdfs:label "restricted-name"@en ;
+    rdfs:comment "The RFC 6838 production for a restricted name. The character match is recorded."@en .
+mime:abnfParameterName a abnf:Rule ;
+    rdfs:label "parameter-name"@en ;
+    rdfs:comment "The RFC 6838 production for a parameter name. The character match is recorded."@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        mime:abnfTypeName mime:abnfSubtypeName mime:abnfRestrictedName mime:abnfParameterName
+    ) .
+
+mime:standardsTree a mime:RegistrationTree ;
+    rdfs:label "standards tree"@en .
+mime:vendorTree a mime:RegistrationTree ;
+    rdfs:label "vendor tree"@en .
+mime:personalTree a mime:RegistrationTree ;
+    rdfs:label "personal tree"@en .
+mime:unregisteredTree a mime:RegistrationTree ;
+    rdfs:label "unregistered x. tree"@en ;
+    rdfs:comment "RFC 6838 section 3.5 allows further trees, so these four are not an enumeration of every tree."@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        mime:standardsTree mime:vendorTree mime:personalTree mime:unregisteredTree
+    ) .
+
+mime:plusJson a mime:StructuredSyntaxSuffix ;
+    rdfs:label "+json"@en .
+mime:plusBer a mime:StructuredSyntaxSuffix ;
+    rdfs:label "+ber"@en .
+mime:plusDer a mime:StructuredSyntaxSuffix ;
+    rdfs:label "+der"@en .
+mime:plusFastinfoset a mime:StructuredSyntaxSuffix ;
+    rdfs:label "+fastinfoset"@en .
+mime:plusWbxml a mime:StructuredSyntaxSuffix ;
+    rdfs:label "+wbxml"@en .
+mime:plusZip a mime:StructuredSyntaxSuffix ;
+    rdfs:label "+zip"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        mime:plusJson mime:plusBer mime:plusDer mime:plusFastinfoset mime:plusWbxml mime:plusZip
+    ) .
+
+mime:accessFtp a mime:AccessType ;
+    rdfs:label "ftp"@en .
+mime:accessTftp a mime:AccessType ;
+    rdfs:label "tftp"@en .
+mime:accessAnonFtp a mime:AccessType ;
+    rdfs:label "anon-ftp"@en .
+mime:accessLocalFile a mime:AccessType ;
+    rdfs:label "local-file"@en .
+mime:accessMailServer a mime:AccessType ;
+    rdfs:label "mail-server"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        mime:accessFtp mime:accessTftp mime:accessAnonFtp mime:accessLocalFile mime:accessMailServer
+    ) .
+
+mime:fontSfnt a mime:MediaType ;
+    rdfs:label "font/sfnt"@en ;
+    mime:typeName "font" ;
+    mime:subtypeName "sfnt" ;
+    mime:hasTopLevel mime:fontTop .
+mime:fontTtf a mime:MediaType ;
+    rdfs:label "font/ttf"@en ;
+    mime:typeName "font" ;
+    mime:subtypeName "ttf" ;
+    mime:hasTopLevel mime:fontTop .
+mime:fontOtf a mime:MediaType ;
+    rdfs:label "font/otf"@en ;
+    mime:typeName "font" ;
+    mime:subtypeName "otf" ;
+    mime:hasTopLevel mime:fontTop .
+mime:fontCollection a mime:MediaType ;
+    rdfs:label "font/collection"@en ;
+    mime:typeName "font" ;
+    mime:subtypeName "collection" ;
+    mime:hasTopLevel mime:fontTop .
+mime:fontWoff a mime:MediaType ;
+    rdfs:label "font/woff"@en ;
+    mime:typeName "font" ;
+    mime:subtypeName "woff" ;
+    mime:hasTopLevel mime:fontTop .
+mime:fontWoff2 a mime:MediaType ;
+    rdfs:label "font/woff2"@en ;
+    mime:typeName "font" ;
+    mime:subtypeName "woff2" ;
+    mime:hasTopLevel mime:fontTop .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        mime:fontSfnt mime:fontTtf mime:fontOtf mime:fontCollection mime:fontWoff mime:fontWoff2
+    ) .

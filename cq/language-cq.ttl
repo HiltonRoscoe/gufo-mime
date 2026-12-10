@@ -1,0 +1,112 @@
+@prefix mime: <https://hiltonroscoe.com/ns/gufo/mime#> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The language gate executes this file. A negative is an inconsistency probe
+# or an asserted owl:disjointWith. An expected count of 0 is not used.
+<https://hiltonroscoe.com/ns/gufo/mime#language-cq> a owl:Ontology ;
+    dc:title "gUFO-MIME language competency questions"@en ;
+    rdfs:comment "Phase 2. The language is a formal language. text/plain's absent charset is US-ASCII. A media type is not an entity, not a top-level type, and not the publication."@en .
+
+<https://hiltonroscoe.com/ns/gufo/mime#cq-language-is-formal> a cq:Question ;
+    cq:id "language-is-formal" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX mime: <https://hiltonroscoe.com/ns/gufo/mime#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            mime:MimeLanguage a markup:FormalLanguage .
+            mime:rfc2045 markup:defines mime:MimeLanguage .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/mime#cq-plain-absent-charset> a cq:Question ;
+    cq:id "plain-absent-charset" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX mime: <https://hiltonroscoe.com/ns/gufo/mime#>
+        ASK {
+            mime:textPlain a mime:MediaType .
+            mime:textPlain mime:absentCharset mime:usAscii .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/mime#cq-entity-is-complex> a cq:Question ;
+    cq:id "entity-is-complex" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX mime: <https://hiltonroscoe.com/ns/gufo/mime#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { mime:sampleMessage a gufo:FunctionalComplex }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/mime#cq-type-name-is-rule> a cq:Question ;
+    cq:id "type-name-is-rule" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX mime: <https://hiltonroscoe.com/ns/gufo/mime#>
+        PREFIX abnf: <https://hiltonroscoe.com/ns/gufo/abnf#>
+        ASK { mime:abnfTypeName a abnf:Rule }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/mime#cq-media-type-aligns> a cq:Question ;
+    cq:id "media-type-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX mime: <https://hiltonroscoe.com/ns/gufo/mime#>
+        PREFIX xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            mime:MediaType markup:alignsWith xmlmedia:MediaType .
+            mime:StructuredSyntaxSuffix markup:alignsWith xmlmedia:StructuredSyntaxSuffix .
+            mime:FragmentIdentifier markup:alignsWith uri:URI .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/mime#cq-media-type-not-entity> a cq:Question ;
+    cq:id "media-type-not-entity" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left mime:MediaType ;
+    cq:right mime:Entity .
+
+<https://hiltonroscoe.com/ns/gufo/mime#cq-message-not-body-part> a cq:Question ;
+    cq:id "message-not-body-part" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left mime:Message ;
+    cq:right mime:BodyPart .
+
+<https://hiltonroscoe.com/ns/gufo/mime#cq-top-level-not-media-type> a cq:Question ;
+    cq:id "top-level-not-media-type" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left mime:TopLevelType ;
+    cq:right mime:MediaType .
+
+<https://hiltonroscoe.com/ns/gufo/mime#cq-publication-not-language> a cq:Question ;
+    cq:id "publication-not-language" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix mime: <https://hiltonroscoe.com/ns/gufo/mime#> .
+        mime:rfc2045 a mime:Mime .
+        """ .

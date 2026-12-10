@@ -1,0 +1,386 @@
+@prefix mime: <https://hiltonroscoe.com/ns/gufo/mime#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Reference rows, before any axiom. The spine comment records the same rows.
+#
+# markup. Already imported by the spine. No owner axiom is false of mime:Mime:
+#   markup:FormalLanguage is the rule-set a publication defines, an abstract
+#   individual, and the publication is a different individual. MIME is that
+#   kind of rule-set. No owner axiom is false of mime:ConformanceCriterion:
+#   markup:Constraint is one rule for every subject and does not itself fail.
+#   The failure is mime:ConformanceFailure, a markup:Violation, and the subject
+#   of a failure is an entity, which is an endurant.
+#
+# xmlmedia. T2. RFC 2046, November 1996, is not RFC 7303, July 2014.
+#   mime:MediaType is not a subclass of xmlmedia:MediaType.
+#   mime:StructuredSyntaxSuffix is not a subclass of xmlmedia:StructuredSyntaxSuffix.
+#   Alignment is in ontology/alignment.ttl. This module does not import
+#   https://hiltonroscoe.com/ns/gufo/xmlmedia#. It does not redeclare
+#   application/xml, text/xml, the xml-external-parsed-entity pair,
+#   application/xml-dtd, or xmlmedia:plusXml.
+#
+# html. T2. RFC 2854, June 2000, and RFC 3236, January 2002, are not
+#   HTML5, W3C Recommendation, 28 October 2014. This module does not declare
+#   text/html or application/xhtml+xml and does not import
+#   https://hiltonroscoe.com/ns/gufo/html#.
+#
+# ABNF. T5, same construct. No owner axiom is false of a type-name,
+#   subtype-name, restricted-name, or parameter-name production: each is a
+#   named production of a grammar written in ABNF. The individuals are in
+#   ontology/registration-abox.ttl. They are not rules of the metalanguage's
+#   own definition. RFC 2045's grammar is its own BNF and those productions
+#   are not abnf:Rule.
+#
+# URI. T5, related different identity. This owner axiom is false of
+#   mime:FragmentIdentifier: uri:URI is an identifier that matches the generic
+#   URI syntax as a whole. A fragment identifier is only the fragment component.
+#   Not a subclass. This module does not declare a URI class.
+#
+# RFC 822, RFC 2048, RFC 2119, RFC 3629, US-ASCII, and RFC 2616. T4.
+#   Individuals only, in ontology/references.ttl. No classes for those documents.
+#   Requirement words stay in markup. This module does not axiomatize them again.
+#
+# RFC 6657 replaces the RFC 2046 rule that every text type defaults to US-ASCII.
+#   Each text subtype defines its own default, including the absence of a default.
+#   text/plain's default remains US-ASCII. This module states that one fact
+#   and does not state a default for every text type.
+#
+# RFC 9694 leaves the set of top-level types open. This module does not close it.
+
+<https://hiltonroscoe.com/ns/gufo/mime#language> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/mime#> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dc:title "gUFO-MIME language"@en ;
+    rdfs:comment """
+        Phase 2. MIME is a formal language. An entity is a functional complex.
+        A media type is an abstract individual. The spine imports gUFO and
+        markup only. Particular, then stereotype, is named on each class below.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# T5 narrowing of markup:FormalLanguage. No owner axiom is false of this class.
+mime:Mime a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "MIME"@en ;
+    skos:definition "The formal language of MIME entities, header fields, and media types. One individual is that language. Each publication that states it is a different individual."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A specification language subclasses markup:FormalLanguage. The publication is not the language."@en ;
+    cov:clauseNumber "2045-1" ;
+    owl:disjointWith mime:Entity , mime:MediaType , markup:NormativePublication .
+
+# Particular: object. Stereotype: gufo:Kind.
+# A MIME entity is one header-and-body complex. Direct parent is gufo:FunctionalComplex.
+mime:Entity a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "MIME entity"@en ;
+    skos:definition "A message or a body part, taken as one complex of header fields and a body. The headers play different roles in that complex."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex. An entity is not a media type and not the formal language."@en ;
+    cov:clauseNumber "2045-2.4" ;
+    owl:disjointWith mime:MediaType , mime:TopLevelType , mime:Charset , mime:ContentTransferEncoding .
+
+# Particular: object. Stereotype: gufo:SubKind.
+mime:Message a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf mime:Entity ;
+    rdfs:label "MIME message"@en ;
+    skos:definition "A MIME entity that is a whole message. It is not a body part of another entity."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The identity comes from mime:Entity."@en ;
+    cov:clauseNumber "2045-2.3" ;
+    owl:disjointWith mime:BodyPart .
+
+# Particular: object. Stereotype: gufo:SubKind.
+mime:BodyPart a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf mime:Entity ;
+    rdfs:label "body part"@en ;
+    skos:definition "A MIME entity that is one part inside a multipart entity. A nested multipart is a body part of the outer entity and still a multipart."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. A body part is not the message that contains it."@en ;
+    cov:clauseNumber "2045-2.5" .
+
+# Particular: object. Stereotype: gufo:SubKind.
+# A multipart entity is an entity whose body is a sequence of body parts.
+# The byte order of that sequence is recorded. OWL 2 DL does not state it.
+mime:Multipart a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf mime:Entity ;
+    rdfs:label "multipart entity"@en ;
+    skos:definition "A MIME entity whose body is a sequence of body parts. The boundary that separates those parts is a character sequence, and the order of the parts is not an OWL axiom."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. A message may be multipart. A body part may be multipart. Those classes are not disjoint."@en ;
+    cov:clauseNumber "2046-5.1" .
+
+# Particular: object. Stereotype: gufo:Kind.
+mime:Body a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "MIME body"@en ;
+    skos:definition "The content of a MIME entity, apart from that entity's header fields. A multipart body is composed of body parts."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex. A body is not a header field."@en ;
+    cov:clauseNumber "2045-2.6" ;
+    owl:disjointWith mime:HeaderField , mime:MediaType .
+
+# Particular: intrinsic mode. Stereotype: gufo:Kind.
+mime:HeaderField a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:label "MIME header field"@en ;
+    skos:definition "A named header that inheres in a MIME entity. The field is a mode of that entity, not a quality measured by a number."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. Direct parent gufo:IntrinsicMode. Five header fields below are subkinds."@en ;
+    cov:clauseNumber "2045-3" .
+
+mime:MimeVersionField a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf mime:HeaderField ;
+    rdfs:label "MIME-Version field"@en ;
+    skos:definition "The header field that states which version of MIME an entity uses."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "2045-4" .
+
+mime:ContentTypeField a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf mime:HeaderField ;
+    rdfs:label "Content-Type field"@en ;
+    skos:definition "The header field that names the media type of an entity and may carry parameters."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "2045-5" .
+
+mime:ContentTransferEncodingField a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf mime:HeaderField ;
+    rdfs:label "Content-Transfer-Encoding field"@en ;
+    skos:definition "The header field that names the content-transfer-encoding of an entity."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "2045-6" .
+
+mime:ContentIdField a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf mime:HeaderField ;
+    rdfs:label "Content-ID field"@en ;
+    skos:definition "The header field that carries an identifier for one entity."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "2045-7" .
+
+mime:ContentDescriptionField a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf mime:HeaderField ;
+    rdfs:label "Content-Description field"@en ;
+    skos:definition "The header field that carries a human-readable description of an entity."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "2045-8" .
+
+# Particular: intrinsic mode. Stereotype: gufo:Kind.
+mime:Parameter a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:label "MIME parameter"@en ;
+    skos:definition "A named parameter of a Content-Type field. It inheres in the entity. It is a mode, not a quality."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. Direct parent gufo:IntrinsicMode."@en ;
+    cov:clauseNumber "2045-5.1" .
+
+mime:CharsetParameter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf mime:Parameter ;
+    rdfs:label "charset parameter"@en ;
+    skos:definition "The parameter that points at the charset of a text entity. Absence of the parameter is not itself a charset. RFC 6657 leaves the default to the text subtype, and this class does not assert one default for every text type."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. The value is a mime:Charset individual, not a gufo:Quality."@en ;
+    cov:clauseNumber "2046-4.1.2" ;
+    cov:clauseNumber "6657-3" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# T2 against xmlmedia:MediaType. Not a subclass. See ontology/alignment.ttl.
+mime:MediaType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "media type"@en ;
+    skos:definition "One type/subtype pair, such as text/plain. The individual is that pair. It is not an entity, not a top-level type name, and not the publication that registers it."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. RFC 2046, November 1996, defines this construct. https://hiltonroscoe.com/ns/gufo/xmlmedia# models RFC 7303, July 2014. The edition test fails. This class is not a subclass of xmlmedia:MediaType. text/html and application/xhtml+xml are not redeclared here."@en ;
+    cov:clauseNumber "2046-4.1.3" ;
+    owl:disjointWith mime:Entity , mime:TopLevelType , mime:FragmentIdentifier , gufo:Object , markup:NormativePublication .
+
+mime:typeName a owl:DatatypeProperty ;
+    rdfs:label "type name"@en ;
+    skos:definition "The top-level registration name of a media type, such as text or application."@en ;
+    rdfs:domain mime:MediaType ;
+    rdfs:range xsd:string .
+
+mime:subtypeName a owl:DatatypeProperty ;
+    rdfs:label "subtype name"@en ;
+    skos:definition "The subtype name of a media type, such as plain or mixed."@en ;
+    rdfs:domain mime:MediaType ;
+    rdfs:range xsd:string .
+
+mime:hasTopLevel a owl:ObjectProperty ;
+    rdfs:label "has top-level type"@en ;
+    skos:definition "Relates a media type to the top-level type named by its type name."@en ;
+    rdfs:domain mime:MediaType ;
+    rdfs:range mime:TopLevelType .
+
+mime:absentCharset a owl:ObjectProperty ;
+    rdfs:label "absent charset"@en ;
+    skos:definition "Relates a media type to the charset that applies when a text entity of that type carries no charset parameter. Only the types whose registration states a default use this property."@en ;
+    rdfs:domain mime:MediaType ;
+    rdfs:range mime:Charset ;
+    rdfs:comment "RFC 6657. text/plain uses US-ASCII. This property is not asserted of every text type."@en .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# RFC 9694: the set is open. Not an owl:oneOf.
+mime:TopLevelType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "top-level type"@en ;
+    skos:definition "A top-level media type name, such as text or multipart. It is not a type/subtype pair. Further names can be registered."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Discrete and composite partition the types RFC 2046 defines. They do not close the set of future top-level types. font is a top-level type and is not forced into that partition."@en ;
+    cov:clauseNumber "2046-2" ;
+    cov:clauseNumber "9694-2" ;
+    owl:disjointWith mime:MediaType , mime:FragmentIdentifier .
+
+mime:DiscreteTopLevelType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf mime:TopLevelType ;
+    rdfs:label "discrete top-level type"@en ;
+    skos:definition "A top-level type whose body is one object: text, image, audio, video, or application, as RFC 2046 defines them."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a gufo:SubKind. The parent is an abstract individual."@en ;
+    cov:clauseNumber "2046-4" ;
+    owl:disjointWith mime:CompositeTopLevelType .
+
+mime:CompositeTopLevelType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf mime:TopLevelType ;
+    rdfs:label "composite top-level type"@en ;
+    skos:definition "A top-level type whose body combines entities: multipart or message, as RFC 2046 defines them."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "2046-5" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# New encodings can be registered. Not an owl:oneOf of the five RFC 2045 names.
+mime:ContentTransferEncoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "content transfer encoding"@en ;
+    skos:definition "A named encoding of an entity body for transport, such as base64 or 7bit. The transform itself is a byte mapping and is not an OWL axiom."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The five names in RFC 2045 are individuals. RFC 4289 allows further registrations, so the class is not an enumeration."@en ;
+    cov:clauseNumber "2045-6.2" ;
+    owl:disjointWith mime:EncodedWordEncoding , mime:MediaType .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+mime:Charset a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "charset"@en ;
+    skos:definition "A named character encoding that a text entity may use, such as US-ASCII. The code chart is not this individual."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. RFC 2978 states how a charset is registered. The registration steps are recorded."@en ;
+    cov:clauseNumber "2978-1.3" ;
+    owl:disjointWith mime:MediaType .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+mime:EncodedWord a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "encoded-word"@en ;
+    skos:definition "An encoded-word in a message header: a charset, an encoding, and an encoded text. The decode transform is not an OWL axiom."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "2047-2" ;
+    owl:disjointWith mime:ContentTransferEncoding , mime:HeaderField .
+
+mime:EncodedWordEncoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "encoded-word encoding"@en ;
+    skos:definition "The B or Q encoding used inside an encoded-word. Neither is a content-transfer-encoding."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "2047-4" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# T5 narrowing of markup:Constraint. No owner axiom is false of this class.
+mime:ConformanceCriterion a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "MIME conformance criterion"@en ;
+    skos:definition "A constraint on what a MIME implementation handles. The criterion is the same rule for every subject. A failure of the criterion is a separate situation."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. Applying the criterion is not a class."@en ;
+    cov:clauseNumber "2049-2" .
+
+# Particular: situation. Stereotype: gufo:SituationType.
+# T5 narrowing of markup:Violation. No owner axiom is false of this class.
+mime:ConformanceFailure a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "MIME conformance failure"@en ;
+    skos:definition "A situation in which a MIME conformance criterion fails of an entity."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The subject is an endurant entity. No owner axiom is false of this class."@en ;
+    cov:clauseNumber "2049-2" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# RFC 6838 section 3.5 allows further trees. Not an owl:oneOf.
+mime:RegistrationTree a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "registration tree"@en ;
+    skos:definition "A tree of media-type subtype names, such as the standards tree or the vendor tree. Further trees may be created."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The procedure that registers a type in a tree is recorded."@en ;
+    cov:clauseNumber "6838-3" ;
+    owl:disjointWith mime:MediaType .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# T2 against xmlmedia:StructuredSyntaxSuffix. +xml is not redeclared.
+mime:StructuredSyntaxSuffix a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "structured syntax suffix"@en ;
+    skos:definition "A suffix, beginning with a plus sign, that marks a family of media types. +json is one. +xml is the individual in the RFC 7303 ontology and is not redeclared here."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a subclass of xmlmedia:StructuredSyntaxSuffix. Not a media type."@en ;
+    cov:clauseNumber "6838-4.2.8" ;
+    owl:disjointWith mime:MediaType , mime:TopLevelType .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+mime:AccessType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "access type"@en ;
+    skos:definition "A named way for a message/external-body entity to name where its body is fetched, such as ftp or local-file. The fetch steps are not an OWL axiom."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. RFC 4289 allows further registrations."@en ;
+    cov:clauseNumber "4289-2" ;
+    owl:disjointWith mime:ContentTransferEncoding , mime:MediaType .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# T5, related different identity, against uri:URI. Not a subclass.
+mime:FragmentIdentifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "fragment identifier"@en ;
+    skos:definition "The fragment component a media-type registration names. It is not an identifier that matches the generic URI syntax as a whole."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false: uri:URI matches the generic URI syntax as a whole identifier. A fragment is only the fragment component. Not a subclass of uri:URI. This module does not declare a URI class."@en ;
+    cov:clauseNumber "6838-4.11" ;
+    owl:disjointWith mime:MediaType , mime:TopLevelType .
+
+mime:hasBody a owl:ObjectProperty ;
+    rdfs:label "has body"@en ;
+    skos:definition "Relates a MIME entity to its body."@en ;
+    rdfs:domain mime:Entity ;
+    rdfs:range mime:Body .
+
+mime:hasBodyPart a owl:ObjectProperty ;
+    rdfs:label "has body part"@en ;
+    skos:definition "Relates a multipart entity to a body part in its body. The property does not order the parts."@en ;
+    rdfs:domain mime:Multipart ;
+    rdfs:range mime:BodyPart ;
+    rdfs:comment "The boundary scan that orders body parts is a byte sequence. OWL 2 DL does not state that sequence."@en .
+
+mime:borneBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:label "borne by"@en ;
+    skos:definition "Relates a header field or a parameter to the entity in which it inheres."@en ;
+    rdfs:range mime:Entity .
+
+mime:namesMediaType a owl:ObjectProperty ;
+    rdfs:label "names media type"@en ;
+    skos:definition "Relates a Content-Type field to the media type it names."@en ;
+    rdfs:domain mime:ContentTypeField ;
+    rdfs:range mime:MediaType .
+
+mime:namesCharset a owl:ObjectProperty ;
+    rdfs:label "names charset"@en ;
+    skos:definition "Relates a charset parameter to the charset individual it names."@en ;
+    rdfs:domain mime:CharsetParameter ;
+    rdfs:range mime:Charset .
+
+mime:hasParameter a owl:ObjectProperty ;
+    rdfs:label "has parameter"@en ;
+    skos:definition "Relates a Content-Type field to one of its parameters."@en ;
+    rdfs:domain mime:ContentTypeField ;
+    rdfs:range mime:Parameter .
+
+mime:namesTransferEncoding a owl:ObjectProperty ;
+    rdfs:label "names transfer encoding"@en ;
+    skos:definition "Relates a Content-Transfer-Encoding field to the encoding it names."@en ;
+    rdfs:domain mime:ContentTransferEncodingField ;
+    rdfs:range mime:ContentTransferEncoding .
+
+mime:fragmentIdentifier a owl:ObjectProperty ;
+    rdfs:label "fragment identifier"@en ;
+    skos:definition "Relates a media type to a fragment identifier its registration names."@en ;
+    rdfs:domain mime:MediaType ;
+    rdfs:range mime:FragmentIdentifier ;
+    rdfs:comment "The fragment grammar stays recorded. This property does not restate it and does not use a URI class."@en .

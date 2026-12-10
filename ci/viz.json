@@ -1,0 +1,10 @@
+{
+  "title": "MIME",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "language": "language.ttl",
+    "registration": "registration.ttl",
+    "alignment": "alignment.ttl",
+    "references": "references.ttl"
+  }
+}
