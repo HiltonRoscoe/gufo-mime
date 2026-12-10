@@ -1,0 +1,230 @@
+@prefix mime: <https://hiltonroscoe.com/ns/gufo/mime#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/mime#language-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/mime#language> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dc:title "gUFO-MIME language examples"@en ;
+    rdfs:comment """
+        Phase 2 individuals. One formal language, the publications that define it,
+        the initial top-level types, and the media types these documents name
+        other than text/html, application/xhtml+xml, and the five XML registrations.
+        Registration trees, suffixes, access types, and ABNF rule names are in
+        ontology/registration-abox.ttl. Citation records are in ontology/references.ttl.
+    """@en .
+
+mime:MimeLanguage a mime:Mime ;
+    rdfs:label "MIME"@en ;
+    rdfs:comment "The one formal language these publications define. The publications are not this individual."@en .
+
+mime:rfc2045 a markup:NormativePublication ;
+    rdfs:label "RFC 2045"@en ;
+    rdfs:comment "MIME Part One, November 1996. Pinned as references/rfc2045.html."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc2046 a markup:NormativePublication ;
+    rdfs:label "RFC 2046"@en ;
+    rdfs:comment "MIME Part Two, November 1996. Pinned as references/rfc2046.html. The media-type citation record is in ontology/references.ttl."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc2047 a markup:NormativePublication ;
+    rdfs:label "RFC 2047"@en ;
+    rdfs:comment "MIME Part Three, November 1996. Pinned as references/rfc2047.html."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc2049 a markup:NormativePublication ;
+    rdfs:label "RFC 2049"@en ;
+    rdfs:comment "MIME Part Five, November 1996. Conformance. Pinned as references/rfc2049.html."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc2387 a markup:NormativePublication ;
+    rdfs:label "RFC 2387"@en ;
+    rdfs:comment "The multipart/related registration. Pinned as references/rfc2387.html."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc2854 a markup:NormativePublication ;
+    rdfs:label "RFC 2854"@en ;
+    rdfs:comment "The text/html registration, June 2000. The individual text/html is html:textHtml. This ontology does not declare a second one."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc2978 a markup:NormativePublication ;
+    rdfs:label "RFC 2978"@en ;
+    rdfs:comment "Charset registration. Pinned as references/rfc2978.html."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc3236 a markup:NormativePublication ;
+    rdfs:label "RFC 3236"@en ;
+    rdfs:comment "The application/xhtml+xml registration, January 2002. The individual is html:applicationXhtmlXml. This ontology does not declare a second one."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc4289 a markup:NormativePublication ;
+    rdfs:label "RFC 4289"@en ;
+    rdfs:comment "Access types and transfer encodings. A constituent of the current BCP 13 index. Pinned as references/rfc4289.html. The BCP index page is not pinned."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc6657 a markup:NormativePublication ;
+    rdfs:label "RFC 6657"@en ;
+    rdfs:comment "Charset defaults for text media types, July 2012. Pinned as references/rfc6657.html."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc6838 a markup:NormativePublication ;
+    rdfs:label "RFC 6838"@en ;
+    rdfs:comment "Media type registration procedures, January 2013. A constituent of BCP 13. Pinned as references/rfc6838.html."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc6839 a markup:NormativePublication ;
+    rdfs:label "RFC 6839"@en ;
+    rdfs:comment "Structured syntax suffixes. Pinned as references/rfc6839.html. +xml is not redeclared."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc8081 a markup:NormativePublication ;
+    rdfs:label "RFC 8081"@en ;
+    rdfs:comment "The font top-level type. Pinned as references/rfc8081.html."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:rfc9694 a markup:NormativePublication ;
+    rdfs:label "RFC 9694"@en ;
+    rdfs:comment "Registration of new top-level media types, March 2025. A constituent of the current BCP 13 index. The set of top-level types stays open. Pinned as references/rfc9694.html."@en ;
+    markup:defines mime:MimeLanguage .
+
+mime:textTop a mime:DiscreteTopLevelType ;
+    rdfs:label "text"@en .
+mime:imageTop a mime:DiscreteTopLevelType ;
+    rdfs:label "image"@en .
+mime:audioTop a mime:DiscreteTopLevelType ;
+    rdfs:label "audio"@en .
+mime:videoTop a mime:DiscreteTopLevelType ;
+    rdfs:label "video"@en .
+mime:applicationTop a mime:DiscreteTopLevelType ;
+    rdfs:label "application"@en .
+mime:multipartTop a mime:CompositeTopLevelType ;
+    rdfs:label "multipart"@en .
+mime:messageTop a mime:CompositeTopLevelType ;
+    rdfs:label "message"@en .
+mime:fontTop a mime:TopLevelType ;
+    rdfs:label "font"@en ;
+    rdfs:comment "RFC 8081 registers font as a top-level type for font data. RFC 9694 leaves further top-level types open, so font is not placed in the RFC 2046 discrete or composite partition and the set is not closed."@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        mime:textTop mime:imageTop mime:audioTop mime:videoTop
+        mime:applicationTop mime:multipartTop mime:messageTop mime:fontTop
+    ) .
+
+mime:usAscii a mime:Charset ;
+    rdfs:label "US-ASCII"@en ;
+    rdfs:comment "The charset named by the text/plain default. The code chart is a T4 citation, not this individual."@en .
+
+mime:textPlain a mime:MediaType ;
+    rdfs:label "text/plain"@en ;
+    mime:typeName "text" ;
+    mime:subtypeName "plain" ;
+    mime:hasTopLevel mime:textTop ;
+    mime:absentCharset mime:usAscii ;
+    rdfs:comment "RFC 6657 keeps the text/plain absent-charset default as US-ASCII. Other text subtypes are not given that default here."@en .
+
+mime:multipartMixed a mime:MediaType ;
+    rdfs:label "multipart/mixed"@en ;
+    mime:typeName "multipart" ;
+    mime:subtypeName "mixed" ;
+    mime:hasTopLevel mime:multipartTop .
+mime:multipartAlternative a mime:MediaType ;
+    rdfs:label "multipart/alternative"@en ;
+    mime:typeName "multipart" ;
+    mime:subtypeName "alternative" ;
+    mime:hasTopLevel mime:multipartTop .
+mime:multipartDigest a mime:MediaType ;
+    rdfs:label "multipart/digest"@en ;
+    mime:typeName "multipart" ;
+    mime:subtypeName "digest" ;
+    mime:hasTopLevel mime:multipartTop .
+mime:multipartParallel a mime:MediaType ;
+    rdfs:label "multipart/parallel"@en ;
+    mime:typeName "multipart" ;
+    mime:subtypeName "parallel" ;
+    mime:hasTopLevel mime:multipartTop .
+mime:multipartRelated a mime:MediaType ;
+    rdfs:label "multipart/related"@en ;
+    mime:typeName "multipart" ;
+    mime:subtypeName "related" ;
+    mime:hasTopLevel mime:multipartTop .
+
+mime:messageRfc822 a mime:MediaType ;
+    rdfs:label "message/rfc822"@en ;
+    mime:typeName "message" ;
+    mime:subtypeName "rfc822" ;
+    mime:hasTopLevel mime:messageTop .
+mime:messagePartial a mime:MediaType ;
+    rdfs:label "message/partial"@en ;
+    mime:typeName "message" ;
+    mime:subtypeName "partial" ;
+    mime:hasTopLevel mime:messageTop .
+mime:messageExternalBody a mime:MediaType ;
+    rdfs:label "message/external-body"@en ;
+    mime:typeName "message" ;
+    mime:subtypeName "external-body" ;
+    mime:hasTopLevel mime:messageTop .
+
+mime:applicationOctetStream a mime:MediaType ;
+    rdfs:label "application/octet-stream"@en ;
+    mime:typeName "application" ;
+    mime:subtypeName "octet-stream" ;
+    mime:hasTopLevel mime:applicationTop .
+mime:applicationPostscript a mime:MediaType ;
+    rdfs:label "application/postscript"@en ;
+    mime:typeName "application" ;
+    mime:subtypeName "postscript" ;
+    mime:hasTopLevel mime:applicationTop .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        mime:textPlain
+        mime:multipartMixed mime:multipartAlternative mime:multipartDigest
+        mime:multipartParallel mime:multipartRelated
+        mime:messageRfc822 mime:messagePartial mime:messageExternalBody
+        mime:applicationOctetStream mime:applicationPostscript
+    ) .
+
+mime:sevenBit a mime:ContentTransferEncoding ;
+    rdfs:label "7bit"@en .
+mime:eightBit a mime:ContentTransferEncoding ;
+    rdfs:label "8bit"@en .
+mime:binary a mime:ContentTransferEncoding ;
+    rdfs:label "binary"@en .
+mime:quotedPrintable a mime:ContentTransferEncoding ;
+    rdfs:label "quoted-printable"@en .
+mime:base64 a mime:ContentTransferEncoding ;
+    rdfs:label "base64"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        mime:sevenBit mime:eightBit mime:binary mime:quotedPrintable mime:base64
+    ) .
+
+mime:encodingB a mime:EncodedWordEncoding ;
+    rdfs:label "B"@en .
+mime:encodingQ a mime:EncodedWordEncoding ;
+    rdfs:label "Q"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( mime:encodingB mime:encodingQ ) .
+
+mime:mimeConformance a mime:ConformanceCriterion ;
+    rdfs:label "MIME conformance"@en ;
+    rdfs:comment "The conformance criterion RFC 2049 states for a MIME implementation. A failure of it is a situation, not a further class."@en .
+
+mime:sampleMessage a mime:Message ;
+    rdfs:label "sample message"@en ;
+    mime:hasBody mime:sampleBody .
+
+mime:sampleBody a mime:Body ;
+    rdfs:label "sample body"@en .
+
+mime:sampleContentType a mime:ContentTypeField ;
+    rdfs:label "sample Content-Type"@en ;
+    mime:borneBy mime:sampleMessage ;
+    mime:namesMediaType mime:textPlain .

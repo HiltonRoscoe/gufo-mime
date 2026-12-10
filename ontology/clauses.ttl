@@ -1,0 +1,2159 @@
+@prefix mime: <https://hiltonroscoe.com/ns/gufo/mime#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/mime#clauses> a owl:Ontology ;
+    dc:title "gUFO-MIME clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration. Numbers are RFC section numbers prefixed by the RFC. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+mime:Clause-2045-1 a cov:Clause ;
+    cov:clauseNumber "2045-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-2 a cov:Clause ;
+    cov:clauseNumber "2045-2" ;
+    cov:clauseTitle "Definitions, Conventions, and Generic BNF Grammar"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-2-1 a cov:Clause ;
+    cov:clauseNumber "2045-2.1" ;
+    cov:clauseTitle "CRLF"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-2-2 a cov:Clause ;
+    cov:clauseNumber "2045-2.2" ;
+    cov:clauseTitle "Character Set"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-2-3 a cov:Clause ;
+    cov:clauseNumber "2045-2.3" ;
+    cov:clauseTitle "Message"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-2-4 a cov:Clause ;
+    cov:clauseNumber "2045-2.4" ;
+    cov:clauseTitle "Entity"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-2-5 a cov:Clause ;
+    cov:clauseNumber "2045-2.5" ;
+    cov:clauseTitle "Body Part"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-2-6 a cov:Clause ;
+    cov:clauseNumber "2045-2.6" ;
+    cov:clauseTitle "Body"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-2-7 a cov:Clause ;
+    cov:clauseNumber "2045-2.7" ;
+    cov:clauseTitle "7bit Data"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-2-8 a cov:Clause ;
+    cov:clauseNumber "2045-2.8" ;
+    cov:clauseTitle "8bit Data"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-2-9 a cov:Clause ;
+    cov:clauseNumber "2045-2.9" ;
+    cov:clauseTitle "Binary Data"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-2-10 a cov:Clause ;
+    cov:clauseNumber "2045-2.10" ;
+    cov:clauseTitle "Lines"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-3 a cov:Clause ;
+    cov:clauseNumber "2045-3" ;
+    cov:clauseTitle "MIME Header Fields"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-4 a cov:Clause ;
+    cov:clauseNumber "2045-4" ;
+    cov:clauseTitle "MIME-Version Header Field"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-5 a cov:Clause ;
+    cov:clauseNumber "2045-5" ;
+    cov:clauseTitle "Content-Type Header Field"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-5-1 a cov:Clause ;
+    cov:clauseNumber "2045-5.1" ;
+    cov:clauseTitle "Syntax of the Content-Type Header Field"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-5-2 a cov:Clause ;
+    cov:clauseNumber "2045-5.2" ;
+    cov:clauseTitle "Content-Type Defaults"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-6 a cov:Clause ;
+    cov:clauseNumber "2045-6" ;
+    cov:clauseTitle "Content-Transfer-Encoding Header Field"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-6-1 a cov:Clause ;
+    cov:clauseNumber "2045-6.1" ;
+    cov:clauseTitle "Content-Transfer-Encoding Syntax"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-6-2 a cov:Clause ;
+    cov:clauseNumber "2045-6.2" ;
+    cov:clauseTitle "Content-Transfer-Encodings Semantics"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-6-3 a cov:Clause ;
+    cov:clauseNumber "2045-6.3" ;
+    cov:clauseTitle "New Content-Transfer-Encodings"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-6-4 a cov:Clause ;
+    cov:clauseNumber "2045-6.4" ;
+    cov:clauseTitle "Interpretation and Use"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-6-5 a cov:Clause ;
+    cov:clauseNumber "2045-6.5" ;
+    cov:clauseTitle "Translating Encodings"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-6-6 a cov:Clause ;
+    cov:clauseNumber "2045-6.6" ;
+    cov:clauseTitle "Canonical Encoding Model"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-6-7 a cov:Clause ;
+    cov:clauseNumber "2045-6.7" ;
+    cov:clauseTitle "Quoted-Printable Content-Transfer-Encoding"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-6-8 a cov:Clause ;
+    cov:clauseNumber "2045-6.8" ;
+    cov:clauseTitle "Base64 Content-Transfer-Encoding"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-7 a cov:Clause ;
+    cov:clauseNumber "2045-7" ;
+    cov:clauseTitle "Content-ID Header Field"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-8 a cov:Clause ;
+    cov:clauseNumber "2045-8" ;
+    cov:clauseTitle "Content-Description Header Field"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-9 a cov:Clause ;
+    cov:clauseNumber "2045-9" ;
+    cov:clauseTitle "Additional MIME Header Fields"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-10 a cov:Clause ;
+    cov:clauseNumber "2045-10" ;
+    cov:clauseTitle "Summary"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-11 a cov:Clause ;
+    cov:clauseNumber "2045-11" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2045-12 a cov:Clause ;
+    cov:clauseNumber "2045-12" ;
+    cov:clauseTitle "Authors' Addresses"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-1 a cov:Clause ;
+    cov:clauseNumber "2046-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-2 a cov:Clause ;
+    cov:clauseNumber "2046-2" ;
+    cov:clauseTitle "Definition of a Top-Level Media Type"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-3 a cov:Clause ;
+    cov:clauseNumber "2046-3" ;
+    cov:clauseTitle "Overview Of The Initial Top-Level Media Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4 a cov:Clause ;
+    cov:clauseNumber "2046-4" ;
+    cov:clauseTitle "Discrete Media Type Values"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4-1 a cov:Clause ;
+    cov:clauseNumber "2046-4.1" ;
+    cov:clauseTitle "Text Media Type"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4-1-1 a cov:Clause ;
+    cov:clauseNumber "2046-4.1.1" ;
+    cov:clauseTitle "Representation of Line Breaks"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4-1-2 a cov:Clause ;
+    cov:clauseNumber "2046-4.1.2" ;
+    cov:clauseTitle "Charset Parameter"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4-1-3 a cov:Clause ;
+    cov:clauseNumber "2046-4.1.3" ;
+    cov:clauseTitle "Plain Subtype"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4-1-4 a cov:Clause ;
+    cov:clauseNumber "2046-4.1.4" ;
+    cov:clauseTitle "Unrecognized Subtypes"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4-2 a cov:Clause ;
+    cov:clauseNumber "2046-4.2" ;
+    cov:clauseTitle "Image Media Type"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4-3 a cov:Clause ;
+    cov:clauseNumber "2046-4.3" ;
+    cov:clauseTitle "Audio Media Type"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4-4 a cov:Clause ;
+    cov:clauseNumber "2046-4.4" ;
+    cov:clauseTitle "Video Media Type"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4-5 a cov:Clause ;
+    cov:clauseNumber "2046-4.5" ;
+    cov:clauseTitle "Application Media Type"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4-5-1 a cov:Clause ;
+    cov:clauseNumber "2046-4.5.1" ;
+    cov:clauseTitle "Octet-Stream Subtype"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4-5-2 a cov:Clause ;
+    cov:clauseNumber "2046-4.5.2" ;
+    cov:clauseTitle "PostScript Subtype"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-4-5-3 a cov:Clause ;
+    cov:clauseNumber "2046-4.5.3" ;
+    cov:clauseTitle "Other Application Subtypes"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5 a cov:Clause ;
+    cov:clauseNumber "2046-5" ;
+    cov:clauseTitle "Composite Media Type Values"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-1 a cov:Clause ;
+    cov:clauseNumber "2046-5.1" ;
+    cov:clauseTitle "Multipart Media Type"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-1-1 a cov:Clause ;
+    cov:clauseNumber "2046-5.1.1" ;
+    cov:clauseTitle "Common Syntax"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-1-2 a cov:Clause ;
+    cov:clauseNumber "2046-5.1.2" ;
+    cov:clauseTitle "Handling Nested Messages and Multiparts"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-1-3 a cov:Clause ;
+    cov:clauseNumber "2046-5.1.3" ;
+    cov:clauseTitle "Mixed Subtype"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-1-4 a cov:Clause ;
+    cov:clauseNumber "2046-5.1.4" ;
+    cov:clauseTitle "Alternative Subtype"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-1-5 a cov:Clause ;
+    cov:clauseNumber "2046-5.1.5" ;
+    cov:clauseTitle "Digest Subtype"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-1-6 a cov:Clause ;
+    cov:clauseNumber "2046-5.1.6" ;
+    cov:clauseTitle "Parallel Subtype"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-1-7 a cov:Clause ;
+    cov:clauseNumber "2046-5.1.7" ;
+    cov:clauseTitle "Other Multipart Subtypes"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2 a cov:Clause ;
+    cov:clauseNumber "2046-5.2" ;
+    cov:clauseTitle "Message Media Type"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-1 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.1" ;
+    cov:clauseTitle "RFC822 Subtype"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-2 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.2" ;
+    cov:clauseTitle "Partial Subtype"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-2-1 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.2.1" ;
+    cov:clauseTitle "Message Fragmentation and Reassembly"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-2-2 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.2.2" ;
+    cov:clauseTitle "Fragmentation and Reassembly Example"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-3 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.3" ;
+    cov:clauseTitle "External-Body Subtype"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-3-1 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.3.1" ;
+    cov:clauseTitle "General External-Body Parameters"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-3-2 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.3.2" ;
+    cov:clauseTitle "The 'ftp' and 'tftp' Access-Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-3-3 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.3.3" ;
+    cov:clauseTitle "The 'anon-ftp' Access-Type"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-3-4 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.3.4" ;
+    cov:clauseTitle "The 'local-file' Access-Type"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-3-5 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.3.5" ;
+    cov:clauseTitle "The 'mail-server' Access-Type"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-3-6 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.3.6" ;
+    cov:clauseTitle "External-Body Security Issues"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-3-7 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.3.7" ;
+    cov:clauseTitle "Examples and Further Explanations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-5-2-4 a cov:Clause ;
+    cov:clauseNumber "2046-5.2.4" ;
+    cov:clauseTitle "Other Message Subtypes"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-6 a cov:Clause ;
+    cov:clauseNumber "2046-6" ;
+    cov:clauseTitle "Experimental Media Type Values"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-7 a cov:Clause ;
+    cov:clauseNumber "2046-7" ;
+    cov:clauseTitle "Summary"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-9 a cov:Clause ;
+    cov:clauseNumber "2046-9" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2046-9-authors-addresses a cov:Clause ;
+    cov:clauseNumber "2046-9-authors-addresses" ;
+    cov:clauseTitle "Authors' Addresses"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-1 a cov:Clause ;
+    cov:clauseNumber "2047-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-2 a cov:Clause ;
+    cov:clauseNumber "2047-2" ;
+    cov:clauseTitle "Syntax of encoded-words"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-3 a cov:Clause ;
+    cov:clauseNumber "2047-3" ;
+    cov:clauseTitle "Character sets"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-4 a cov:Clause ;
+    cov:clauseNumber "2047-4" ;
+    cov:clauseTitle "Encodings"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-4-1 a cov:Clause ;
+    cov:clauseNumber "2047-4.1" ;
+    cov:clauseTitle "The \"B\" encoding"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-4-2 a cov:Clause ;
+    cov:clauseNumber "2047-4.2" ;
+    cov:clauseTitle "The \"Q\" encoding"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-5 a cov:Clause ;
+    cov:clauseNumber "2047-5" ;
+    cov:clauseTitle "Use of encoded-words in message headers"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-6 a cov:Clause ;
+    cov:clauseNumber "2047-6" ;
+    cov:clauseTitle "Support of 'encoded-word's by mail readers"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-6-1 a cov:Clause ;
+    cov:clauseNumber "2047-6.1" ;
+    cov:clauseTitle "Recognition of 'encoded-word's in message headers"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-6-2 a cov:Clause ;
+    cov:clauseNumber "2047-6.2" ;
+    cov:clauseTitle "Display of 'encoded-word's"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-6-3 a cov:Clause ;
+    cov:clauseNumber "2047-6.3" ;
+    cov:clauseTitle "Mail reader handling of incorrectly formed 'encoded-word's"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-7 a cov:Clause ;
+    cov:clauseNumber "2047-7" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-8 a cov:Clause ;
+    cov:clauseNumber "2047-8" ;
+    cov:clauseTitle "Examples"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-9 a cov:Clause ;
+    cov:clauseNumber "2047-9" ;
+    cov:clauseTitle "References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-10 a cov:Clause ;
+    cov:clauseNumber "2047-10" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-11 a cov:Clause ;
+    cov:clauseNumber "2047-11" ;
+    cov:clauseTitle "Acknowledgements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2047-12 a cov:Clause ;
+    cov:clauseNumber "2047-12" ;
+    cov:clauseTitle "Author's Address"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2049-1 a cov:Clause ;
+    cov:clauseNumber "2049-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2049-2 a cov:Clause ;
+    cov:clauseNumber "2049-2" ;
+    cov:clauseTitle "MIME Conformance"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2049-3 a cov:Clause ;
+    cov:clauseNumber "2049-3" ;
+    cov:clauseTitle "Guidelines for Sending Email Data"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2049-4 a cov:Clause ;
+    cov:clauseNumber "2049-4" ;
+    cov:clauseTitle "Canonical Encoding Model"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2049-5 a cov:Clause ;
+    cov:clauseNumber "2049-5" ;
+    cov:clauseTitle "Summary"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2049-6 a cov:Clause ;
+    cov:clauseNumber "2049-6" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2049-7 a cov:Clause ;
+    cov:clauseNumber "2049-7" ;
+    cov:clauseTitle "Authors' Addresses"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2049-8 a cov:Clause ;
+    cov:clauseNumber "2049-8" ;
+    cov:clauseTitle "Acknowledgements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-1 a cov:Clause ;
+    cov:clauseNumber "2387-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-2 a cov:Clause ;
+    cov:clauseNumber "2387-2" ;
+    cov:clauseTitle "Multipart/Related Registration Information"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-3 a cov:Clause ;
+    cov:clauseNumber "2387-3" ;
+    cov:clauseTitle "Intended usage"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-3-1 a cov:Clause ;
+    cov:clauseNumber "2387-3.1" ;
+    cov:clauseTitle "The Type Parameter"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-3-2 a cov:Clause ;
+    cov:clauseNumber "2387-3.2" ;
+    cov:clauseTitle "The Start Parameter"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-3-3 a cov:Clause ;
+    cov:clauseNumber "2387-3.3" ;
+    cov:clauseTitle "The Start-Info Parameter"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-3-4 a cov:Clause ;
+    cov:clauseNumber "2387-3.4" ;
+    cov:clauseTitle "Syntax"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-4 a cov:Clause ;
+    cov:clauseNumber "2387-4" ;
+    cov:clauseTitle "Handling Content-Disposition Headers"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-5 a cov:Clause ;
+    cov:clauseNumber "2387-5" ;
+    cov:clauseTitle "Examples"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-5-1 a cov:Clause ;
+    cov:clauseNumber "2387-5.1" ;
+    cov:clauseTitle "Application/X-FixedRecord"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-5-2 a cov:Clause ;
+    cov:clauseNumber "2387-5.2" ;
+    cov:clauseTitle "Text/X-Okie"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-5-3 a cov:Clause ;
+    cov:clauseNumber "2387-5.3" ;
+    cov:clauseTitle "Content-Disposition"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-6 a cov:Clause ;
+    cov:clauseNumber "2387-6" ;
+    cov:clauseTitle "User Agent Requirements"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-6-1 a cov:Clause ;
+    cov:clauseNumber "2387-6.1" ;
+    cov:clauseTitle "Data Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-6-2 a cov:Clause ;
+    cov:clauseNumber "2387-6.2" ;
+    cov:clauseTitle "Storing Multipart/Related Entities"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-6-3 a cov:Clause ;
+    cov:clauseNumber "2387-6.3" ;
+    cov:clauseTitle "Recursion"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-6-4 a cov:Clause ;
+    cov:clauseNumber "2387-6.4" ;
+    cov:clauseTitle "Configuration Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-7 a cov:Clause ;
+    cov:clauseNumber "2387-7" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-8 a cov:Clause ;
+    cov:clauseNumber "2387-8" ;
+    cov:clauseTitle "Acknowledgments"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-9 a cov:Clause ;
+    cov:clauseNumber "2387-9" ;
+    cov:clauseTitle "References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-9-author-s-address a cov:Clause ;
+    cov:clauseNumber "2387-9-author-s-address" ;
+    cov:clauseTitle "Author's Address"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-10 a cov:Clause ;
+    cov:clauseNumber "2387-10" ;
+    cov:clauseTitle "Changes from previous draft ( RFC 2112 )"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2387-11 a cov:Clause ;
+    cov:clauseNumber "2387-11" ;
+    cov:clauseTitle "Full Copyright Statement"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2854-1 a cov:Clause ;
+    cov:clauseNumber "2854-1" ;
+    cov:clauseTitle "Introduction and background"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2854-2 a cov:Clause ;
+    cov:clauseNumber "2854-2" ;
+    cov:clauseTitle "Registration of MIME media type text/html"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2854-3 a cov:Clause ;
+    cov:clauseNumber "2854-3" ;
+    cov:clauseTitle "Fragment Identifiers"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2854-4 a cov:Clause ;
+    cov:clauseNumber "2854-4" ;
+    cov:clauseTitle "Encoding considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2854-5 a cov:Clause ;
+    cov:clauseNumber "2854-5" ;
+    cov:clauseTitle "Recognizing HTML files"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2854-6 a cov:Clause ;
+    cov:clauseNumber "2854-6" ;
+    cov:clauseTitle "Charset default rules"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2854-7 a cov:Clause ;
+    cov:clauseNumber "2854-7" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2854-8 a cov:Clause ;
+    cov:clauseNumber "2854-8" ;
+    cov:clauseTitle "Authors' Addresses"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2854-9 a cov:Clause ;
+    cov:clauseNumber "2854-9" ;
+    cov:clauseTitle "References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2854-10 a cov:Clause ;
+    cov:clauseNumber "2854-10" ;
+    cov:clauseTitle "Full Copyright Statement"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-1 a cov:Clause ;
+    cov:clauseNumber "2978-1" ;
+    cov:clauseTitle "Definitions and Notation"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-1-1 a cov:Clause ;
+    cov:clauseNumber "2978-1.1" ;
+    cov:clauseTitle "Requirements Notation"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-1-2 a cov:Clause ;
+    cov:clauseNumber "2978-1.2" ;
+    cov:clauseTitle "Character"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-1-3 a cov:Clause ;
+    cov:clauseNumber "2978-1.3" ;
+    cov:clauseTitle "Charset"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-1-4 a cov:Clause ;
+    cov:clauseNumber "2978-1.4" ;
+    cov:clauseTitle "Coded Character Set"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-1-5 a cov:Clause ;
+    cov:clauseNumber "2978-1.5" ;
+    cov:clauseTitle "Character Encoding Scheme"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-2 a cov:Clause ;
+    cov:clauseNumber "2978-2" ;
+    cov:clauseTitle "Charset Registration Requirements"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-2-1 a cov:Clause ;
+    cov:clauseNumber "2978-2.1" ;
+    cov:clauseTitle "Required Characteristics"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-2-2 a cov:Clause ;
+    cov:clauseNumber "2978-2.2" ;
+    cov:clauseTitle "New Charsets"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-2-3 a cov:Clause ;
+    cov:clauseNumber "2978-2.3" ;
+    cov:clauseTitle "Naming Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-2-4 a cov:Clause ;
+    cov:clauseNumber "2978-2.4" ;
+    cov:clauseTitle "Functionality Requirement"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-2-5 a cov:Clause ;
+    cov:clauseNumber "2978-2.5" ;
+    cov:clauseTitle "Usage and Implementation Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-2-6 a cov:Clause ;
+    cov:clauseNumber "2978-2.6" ;
+    cov:clauseTitle "Publication Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-2-7 a cov:Clause ;
+    cov:clauseNumber "2978-2.7" ;
+    cov:clauseTitle "MIBenum Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-3 a cov:Clause ;
+    cov:clauseNumber "2978-3" ;
+    cov:clauseTitle "Charset Registration Procedure"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-3-1 a cov:Clause ;
+    cov:clauseNumber "2978-3.1" ;
+    cov:clauseTitle "Present the Charset to the Community"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-3-2 a cov:Clause ;
+    cov:clauseNumber "2978-3.2" ;
+    cov:clauseTitle "Charset Reviewer"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-3-3 a cov:Clause ;
+    cov:clauseNumber "2978-3.3" ;
+    cov:clauseTitle "IANA Registration"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-4 a cov:Clause ;
+    cov:clauseNumber "2978-4" ;
+    cov:clauseTitle "Location of Registered Charset List"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-5 a cov:Clause ;
+    cov:clauseNumber "2978-5" ;
+    cov:clauseTitle "Charset Registration Template"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-6 a cov:Clause ;
+    cov:clauseNumber "2978-6" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-7 a cov:Clause ;
+    cov:clauseNumber "2978-7" ;
+    cov:clauseTitle "Changes made since RFC 2278"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-8 a cov:Clause ;
+    cov:clauseNumber "2978-8" ;
+    cov:clauseTitle "References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-10 a cov:Clause ;
+    cov:clauseNumber "2978-10" ;
+    cov:clauseTitle "Authors' Addresses"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-2978-11 a cov:Clause ;
+    cov:clauseNumber "2978-11" ;
+    cov:clauseTitle "Full Copyright Statement"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-3236-1 a cov:Clause ;
+    cov:clauseNumber "3236-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-3236-2 a cov:Clause ;
+    cov:clauseNumber "3236-2" ;
+    cov:clauseTitle "Registration of MIME media type application/xhtml+xml"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-3236-3 a cov:Clause ;
+    cov:clauseNumber "3236-3" ;
+    cov:clauseTitle "Fragment identifiers"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-3236-4 a cov:Clause ;
+    cov:clauseNumber "3236-4" ;
+    cov:clauseTitle "Encoding considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-3236-5 a cov:Clause ;
+    cov:clauseNumber "3236-5" ;
+    cov:clauseTitle "Recognizing XHTML files"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-3236-6 a cov:Clause ;
+    cov:clauseNumber "3236-6" ;
+    cov:clauseTitle "Charset default rules"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-3236-7 a cov:Clause ;
+    cov:clauseNumber "3236-7" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-3236-8 a cov:Clause ;
+    cov:clauseNumber "3236-8" ;
+    cov:clauseTitle "The \"profile\" optional parameter"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-3236-9 a cov:Clause ;
+    cov:clauseNumber "3236-9" ;
+    cov:clauseTitle "Author's Address"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-3236-10 a cov:Clause ;
+    cov:clauseNumber "3236-10" ;
+    cov:clauseTitle "References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-3236-11 a cov:Clause ;
+    cov:clauseNumber "3236-11" ;
+    cov:clauseTitle "Full Copyright Statement"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-1 a cov:Clause ;
+    cov:clauseNumber "4289-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-1-1 a cov:Clause ;
+    cov:clauseNumber "4289-1.1" ;
+    cov:clauseTitle "Conventions Used in This Document"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-2 a cov:Clause ;
+    cov:clauseNumber "4289-2" ;
+    cov:clauseTitle "External Body Access Types"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-2-1 a cov:Clause ;
+    cov:clauseNumber "4289-2.1" ;
+    cov:clauseTitle "Registration Requirements"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-2-1-1 a cov:Clause ;
+    cov:clauseNumber "4289-2.1.1" ;
+    cov:clauseTitle "Naming Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-2-1-2 a cov:Clause ;
+    cov:clauseNumber "4289-2.1.2" ;
+    cov:clauseTitle "Mechanism Specification Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-2-1-3 a cov:Clause ;
+    cov:clauseNumber "4289-2.1.3" ;
+    cov:clauseTitle "Publication Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-2-1-4 a cov:Clause ;
+    cov:clauseNumber "4289-2.1.4" ;
+    cov:clauseTitle "Security Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-2-2 a cov:Clause ;
+    cov:clauseNumber "4289-2.2" ;
+    cov:clauseTitle "Registration Procedure"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-2-2-1 a cov:Clause ;
+    cov:clauseNumber "4289-2.2.1" ;
+    cov:clauseTitle "Present the Access Type to the Community"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-2-2-2 a cov:Clause ;
+    cov:clauseNumber "4289-2.2.2" ;
+    cov:clauseTitle "Access Type Reviewer"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-2-2-3 a cov:Clause ;
+    cov:clauseNumber "4289-2.2.3" ;
+    cov:clauseTitle "IANA Registration"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-2-3 a cov:Clause ;
+    cov:clauseNumber "4289-2.3" ;
+    cov:clauseTitle "Location of Registered Access Type List"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-2-4 a cov:Clause ;
+    cov:clauseNumber "4289-2.4" ;
+    cov:clauseTitle "IANA Procedures for Registering Access Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-3 a cov:Clause ;
+    cov:clauseNumber "4289-3" ;
+    cov:clauseTitle "Transfer Encodings"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-3-1 a cov:Clause ;
+    cov:clauseNumber "4289-3.1" ;
+    cov:clauseTitle "Transfer Encoding Requirements"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-3-1-1 a cov:Clause ;
+    cov:clauseNumber "4289-3.1.1" ;
+    cov:clauseTitle "Naming Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-3-1-2 a cov:Clause ;
+    cov:clauseNumber "4289-3.1.2" ;
+    cov:clauseTitle "Algorithm Specification Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-3-1-3 a cov:Clause ;
+    cov:clauseNumber "4289-3.1.3" ;
+    cov:clauseTitle "Input Domain Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-3-1-4 a cov:Clause ;
+    cov:clauseNumber "4289-3.1.4" ;
+    cov:clauseTitle "Output Range Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-3-1-5 a cov:Clause ;
+    cov:clauseNumber "4289-3.1.5" ;
+    cov:clauseTitle "Data Integrity and Generality Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-3-1-6 a cov:Clause ;
+    cov:clauseNumber "4289-3.1.6" ;
+    cov:clauseTitle "New Functionality Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-3-1-7 a cov:Clause ;
+    cov:clauseNumber "4289-3.1.7" ;
+    cov:clauseTitle "Security Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-3-2 a cov:Clause ;
+    cov:clauseNumber "4289-3.2" ;
+    cov:clauseTitle "Transfer Encoding Definition Procedure"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-3-3 a cov:Clause ;
+    cov:clauseNumber "4289-3.3" ;
+    cov:clauseTitle "IANA Procedures for Transfer Encoding Registration"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-3-4 a cov:Clause ;
+    cov:clauseNumber "4289-3.4" ;
+    cov:clauseTitle "Location of Registered Transfer Encodings List"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-4 a cov:Clause ;
+    cov:clauseNumber "4289-4" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-5 a cov:Clause ;
+    cov:clauseNumber "4289-5" ;
+    cov:clauseTitle "IANA Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-6 a cov:Clause ;
+    cov:clauseNumber "4289-6" ;
+    cov:clauseTitle "Acknowledgements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-7 a cov:Clause ;
+    cov:clauseNumber "4289-7" ;
+    cov:clauseTitle "References"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-7-1 a cov:Clause ;
+    cov:clauseNumber "4289-7.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-7-2 a cov:Clause ;
+    cov:clauseNumber "4289-7.2" ;
+    cov:clauseTitle "Informative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-4289-A a cov:Clause ;
+    cov:clauseNumber "4289-A" ;
+    cov:clauseTitle "Changes Since RFC 2048"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6657-1 a cov:Clause ;
+    cov:clauseNumber "6657-1" ;
+    cov:clauseTitle "Introduction and Overview"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6657-2 a cov:Clause ;
+    cov:clauseNumber "6657-2" ;
+    cov:clauseTitle "Conventions Used in This Document"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6657-3 a cov:Clause ;
+    cov:clauseNumber "6657-3" ;
+    cov:clauseTitle "New Rules for Default \"charset\" Parameter Values for \"text/*\" Media"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6657-4 a cov:Clause ;
+    cov:clauseNumber "6657-4" ;
+    cov:clauseTitle "Default \"charset\" Parameter Value for \"text/plain\" Media Type"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6657-5 a cov:Clause ;
+    cov:clauseNumber "6657-5" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6657-6 a cov:Clause ;
+    cov:clauseNumber "6657-6" ;
+    cov:clauseTitle "IANA Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6657-7 a cov:Clause ;
+    cov:clauseNumber "6657-7" ;
+    cov:clauseTitle "References"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6657-7-1 a cov:Clause ;
+    cov:clauseNumber "6657-7.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6657-7-2 a cov:Clause ;
+    cov:clauseNumber "6657-7.2" ;
+    cov:clauseTitle "Informative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6657-A a cov:Clause ;
+    cov:clauseNumber "6657-A" ;
+    cov:clauseTitle "Acknowledgements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-1 a cov:Clause ;
+    cov:clauseNumber "6838-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-1-1 a cov:Clause ;
+    cov:clauseNumber "6838-1.1" ;
+    cov:clauseTitle "Historical Note"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-1-2 a cov:Clause ;
+    cov:clauseNumber "6838-1.2" ;
+    cov:clauseTitle "Conventions Used in This Document"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-2 a cov:Clause ;
+    cov:clauseNumber "6838-2" ;
+    cov:clauseTitle "Media Type Registration Preliminaries"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-3 a cov:Clause ;
+    cov:clauseNumber "6838-3" ;
+    cov:clauseTitle "Registration Trees and Subtype Names"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-3-1 a cov:Clause ;
+    cov:clauseNumber "6838-3.1" ;
+    cov:clauseTitle "Standards Tree"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-3-2 a cov:Clause ;
+    cov:clauseNumber "6838-3.2" ;
+    cov:clauseTitle "Vendor Tree"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-3-3 a cov:Clause ;
+    cov:clauseNumber "6838-3.3" ;
+    cov:clauseTitle "Personal or Vanity Tree"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-3-4 a cov:Clause ;
+    cov:clauseNumber "6838-3.4" ;
+    cov:clauseTitle "Unregistered x. Tree"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-3-5 a cov:Clause ;
+    cov:clauseNumber "6838-3.5" ;
+    cov:clauseTitle "Additional Registration Trees"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4 a cov:Clause ;
+    cov:clauseNumber "6838-4" ;
+    cov:clauseTitle "Registration Requirements"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-1 a cov:Clause ;
+    cov:clauseNumber "6838-4.1" ;
+    cov:clauseTitle "Functionality Requirement"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-2 a cov:Clause ;
+    cov:clauseNumber "6838-4.2" ;
+    cov:clauseTitle "Naming Requirements"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-2-1 a cov:Clause ;
+    cov:clauseNumber "6838-4.2.1" ;
+    cov:clauseTitle "Text Media Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-2-2 a cov:Clause ;
+    cov:clauseNumber "6838-4.2.2" ;
+    cov:clauseTitle "Image Media Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-2-3 a cov:Clause ;
+    cov:clauseNumber "6838-4.2.3" ;
+    cov:clauseTitle "Audio Media Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-2-4 a cov:Clause ;
+    cov:clauseNumber "6838-4.2.4" ;
+    cov:clauseTitle "Video Media Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-2-5 a cov:Clause ;
+    cov:clauseNumber "6838-4.2.5" ;
+    cov:clauseTitle "Application Media Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-2-6 a cov:Clause ;
+    cov:clauseNumber "6838-4.2.6" ;
+    cov:clauseTitle "Multipart and Message Media Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-2-7 a cov:Clause ;
+    cov:clauseNumber "6838-4.2.7" ;
+    cov:clauseTitle "Additional Top-Level Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-2-8 a cov:Clause ;
+    cov:clauseNumber "6838-4.2.8" ;
+    cov:clauseTitle "Structured Syntax Name Suffixes"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-2-9 a cov:Clause ;
+    cov:clauseNumber "6838-4.2.9" ;
+    cov:clauseTitle "Deprecated Aliases"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-3 a cov:Clause ;
+    cov:clauseNumber "6838-4.3" ;
+    cov:clauseTitle "Parameter Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-4 a cov:Clause ;
+    cov:clauseNumber "6838-4.4" ;
+    cov:clauseTitle "Canonicalization and Format Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-5 a cov:Clause ;
+    cov:clauseNumber "6838-4.5" ;
+    cov:clauseTitle "Interchange Recommendations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-6 a cov:Clause ;
+    cov:clauseNumber "6838-4.6" ;
+    cov:clauseTitle "Security Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-7 a cov:Clause ;
+    cov:clauseNumber "6838-4.7" ;
+    cov:clauseTitle "Requirements Specific to XML Media Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-8 a cov:Clause ;
+    cov:clauseNumber "6838-4.8" ;
+    cov:clauseTitle "Encoding Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-9 a cov:Clause ;
+    cov:clauseNumber "6838-4.9" ;
+    cov:clauseTitle "Usage and Implementation Non-Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-10 a cov:Clause ;
+    cov:clauseNumber "6838-4.10" ;
+    cov:clauseTitle "Publication Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-11 a cov:Clause ;
+    cov:clauseNumber "6838-4.11" ;
+    cov:clauseTitle "Fragment Identifier Requirements"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-4-12 a cov:Clause ;
+    cov:clauseNumber "6838-4.12" ;
+    cov:clauseTitle "Additional Information"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-5 a cov:Clause ;
+    cov:clauseNumber "6838-5" ;
+    cov:clauseTitle "Media Type Registration Procedures"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-5-1 a cov:Clause ;
+    cov:clauseNumber "6838-5.1" ;
+    cov:clauseTitle "Preliminary Community Review"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-5-2 a cov:Clause ;
+    cov:clauseNumber "6838-5.2" ;
+    cov:clauseTitle "Submit Request to IANA"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-5-2-1 a cov:Clause ;
+    cov:clauseNumber "6838-5.2.1" ;
+    cov:clauseTitle "Provisional Registrations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-5-3 a cov:Clause ;
+    cov:clauseNumber "6838-5.3" ;
+    cov:clauseTitle "Review and Approval"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-5-4 a cov:Clause ;
+    cov:clauseNumber "6838-5.4" ;
+    cov:clauseTitle "Comments on Media Type Registrations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-5-5 a cov:Clause ;
+    cov:clauseNumber "6838-5.5" ;
+    cov:clauseTitle "Change Procedures"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-5-6 a cov:Clause ;
+    cov:clauseNumber "6838-5.6" ;
+    cov:clauseTitle "Registration Template"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-6 a cov:Clause ;
+    cov:clauseNumber "6838-6" ;
+    cov:clauseTitle "Structured Syntax Suffix Registration Procedures"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-6-1 a cov:Clause ;
+    cov:clauseNumber "6838-6.1" ;
+    cov:clauseTitle "Change Procedures"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-6-2 a cov:Clause ;
+    cov:clauseNumber "6838-6.2" ;
+    cov:clauseTitle "Structured Syntax Suffix Registration Template"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-7 a cov:Clause ;
+    cov:clauseNumber "6838-7" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-8 a cov:Clause ;
+    cov:clauseNumber "6838-8" ;
+    cov:clauseTitle "IANA Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-9 a cov:Clause ;
+    cov:clauseNumber "6838-9" ;
+    cov:clauseTitle "Acknowledgments"@en ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-10 a cov:Clause ;
+    cov:clauseNumber "6838-10" ;
+    cov:clauseTitle "References"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-10-1 a cov:Clause ;
+    cov:clauseNumber "6838-10.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-10-2 a cov:Clause ;
+    cov:clauseNumber "6838-10.2" ;
+    cov:clauseTitle "Informative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-A a cov:Clause ;
+    cov:clauseNumber "6838-A" ;
+    cov:clauseTitle "Grandfathered Media Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6838-B a cov:Clause ;
+    cov:clauseNumber "6838-B" ;
+    cov:clauseTitle "Changes since RFC 4288"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-1 a cov:Clause ;
+    cov:clauseNumber "6839-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-2 a cov:Clause ;
+    cov:clauseNumber "6839-2" ;
+    cov:clauseTitle "When to Use These Structured Syntax Suffixes"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-3 a cov:Clause ;
+    cov:clauseNumber "6839-3" ;
+    cov:clauseTitle "Initial Structured Syntax Suffix Definitions"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-3-1 a cov:Clause ;
+    cov:clauseNumber "6839-3.1" ;
+    cov:clauseTitle "The +json Structured Syntax Suffix"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-3-2 a cov:Clause ;
+    cov:clauseNumber "6839-3.2" ;
+    cov:clauseTitle "The +ber Structured Syntax Suffix"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-3-3 a cov:Clause ;
+    cov:clauseNumber "6839-3.3" ;
+    cov:clauseTitle "The +der Structured Syntax Suffix"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-3-4 a cov:Clause ;
+    cov:clauseNumber "6839-3.4" ;
+    cov:clauseTitle "The +fastinfoset Structured Syntax Suffix"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-3-5 a cov:Clause ;
+    cov:clauseNumber "6839-3.5" ;
+    cov:clauseTitle "The +wbxml Structured Syntax Suffix"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-3-6 a cov:Clause ;
+    cov:clauseNumber "6839-3.6" ;
+    cov:clauseTitle "The +zip Structured Syntax Suffix"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-4 a cov:Clause ;
+    cov:clauseNumber "6839-4" ;
+    cov:clauseTitle "IANA Considerations"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-4-1 a cov:Clause ;
+    cov:clauseNumber "6839-4.1" ;
+    cov:clauseTitle "The +xml Structured Syntax Suffix"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-5 a cov:Clause ;
+    cov:clauseNumber "6839-5" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-6 a cov:Clause ;
+    cov:clauseNumber "6839-6" ;
+    cov:clauseTitle "References"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-6-1 a cov:Clause ;
+    cov:clauseNumber "6839-6.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-6839-6-2 a cov:Clause ;
+    cov:clauseNumber "6839-6.2" ;
+    cov:clauseTitle "Informative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-1 a cov:Clause ;
+    cov:clauseNumber "8081-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-2 a cov:Clause ;
+    cov:clauseNumber "8081-2" ;
+    cov:clauseTitle "Background and Justification"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-3 a cov:Clause ;
+    cov:clauseNumber "8081-3" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-4 a cov:Clause ;
+    cov:clauseNumber "8081-4" ;
+    cov:clauseTitle "IANA Considerations"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-4-1 a cov:Clause ;
+    cov:clauseNumber "8081-4.1" ;
+    cov:clauseTitle "Definition and Encoding"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-4-2 a cov:Clause ;
+    cov:clauseNumber "8081-4.2" ;
+    cov:clauseTitle "Fragment Identifiers for Font Collections"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-4-3 a cov:Clause ;
+    cov:clauseNumber "8081-4.3" ;
+    cov:clauseTitle "Registration Procedure"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-4-4 a cov:Clause ;
+    cov:clauseNumber "8081-4.4" ;
+    cov:clauseTitle "Subtype Registrations"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-4-4-1 a cov:Clause ;
+    cov:clauseNumber "8081-4.4.1" ;
+    cov:clauseTitle "Generic SFNT Font Type"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-4-4-2 a cov:Clause ;
+    cov:clauseNumber "8081-4.4.2" ;
+    cov:clauseTitle "TTF Font Type"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-4-4-3 a cov:Clause ;
+    cov:clauseNumber "8081-4.4.3" ;
+    cov:clauseTitle "OpenType Layout (OTF) Font Type"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-4-4-4 a cov:Clause ;
+    cov:clauseNumber "8081-4.4.4" ;
+    cov:clauseTitle "Collection Font Type"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-4-4-5 a cov:Clause ;
+    cov:clauseNumber "8081-4.4.5" ;
+    cov:clauseTitle "WOFF 1.0"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-4-4-6 a cov:Clause ;
+    cov:clauseNumber "8081-4.4.6" ;
+    cov:clauseTitle "WOFF 2.0"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-5 a cov:Clause ;
+    cov:clauseNumber "8081-5" ;
+    cov:clauseTitle "References"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-5-1 a cov:Clause ;
+    cov:clauseNumber "8081-5.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-8081-5-2 a cov:Clause ;
+    cov:clauseNumber "8081-5.2" ;
+    cov:clauseTitle "Informative References"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-9694-1 a cov:Clause ;
+    cov:clauseNumber "9694-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-9694-1-1 a cov:Clause ;
+    cov:clauseNumber "9694-1.1" ;
+    cov:clauseTitle "Background"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-9694-1-2 a cov:Clause ;
+    cov:clauseNumber "9694-1.2" ;
+    cov:clauseTitle "Requirements Language"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-9694-2 a cov:Clause ;
+    cov:clauseNumber "9694-2" ;
+    cov:clauseTitle "Rules and Criteria for the Registration of New Top-Level Media Types"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-9694-2-1 a cov:Clause ;
+    cov:clauseNumber "9694-2.1" ;
+    cov:clauseTitle "Required Criteria"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-9694-2-2 a cov:Clause ;
+    cov:clauseNumber "9694-2.2" ;
+    cov:clauseTitle "Additional Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-9694-2-3 a cov:Clause ;
+    cov:clauseNumber "9694-2.3" ;
+    cov:clauseTitle "Negative Criteria"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-9694-3 a cov:Clause ;
+    cov:clauseNumber "9694-3" ;
+    cov:clauseTitle "Top-Level Media Type History"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-9694-4 a cov:Clause ;
+    cov:clauseNumber "9694-4" ;
+    cov:clauseTitle "IANA Considerations"@en ;
+    cov:isLeaf false ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-9694-4-1 a cov:Clause ;
+    cov:clauseNumber "9694-4.1" ;
+    cov:clauseTitle "Registration of Top-level Media Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-9694-4-2 a cov:Clause ;
+    cov:clauseNumber "9694-4.2" ;
+    cov:clauseTitle "Initialization of the Registry of Top-Level Media Types"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+mime:Clause-9694-5 a cov:Clause ;
+    cov:clauseNumber "9694-5" ;
+    cov:clauseTitle "Security Considerations"@en ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+

@@ -1,0 +1,31 @@
+@prefix mime: <https://hiltonroscoe.com/ns/gufo/mime#> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/mime#references-cq> a owl:Ontology ;
+    dc:title "gUFO-MIME citation competency questions"@en ;
+    rdfs:comment "The citation module records edition mismatches. It does not import the other ontology."@en .
+
+<https://hiltonroscoe.com/ns/gufo/mime#cq-media-type-edition> a cq:Question ;
+    cq:id "media-type-edition" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX mime: <https://hiltonroscoe.com/ns/gufo/mime#>
+        PREFIX xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#>
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        ASK {
+            mime:rfc2046 cit:citedEdition "RFC 2046, November 1996" ;
+                cit:modeledBy xmlmedia: .
+            xmlmedia: cit:modeledEdition "RFC 7303, July 2014" .
+            mime:rfc2854 cit:modeledBy html: .
+            html: cit:modeledEdition "HTML5, W3C Recommendation, 28 October 2014" .
+        }
+        """ .

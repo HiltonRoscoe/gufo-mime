@@ -1,0 +1,73 @@
+@prefix mime: <https://hiltonroscoe.com/ns/gufo/mime#> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Citation records. This module imports the citation vocabulary and the spine.
+# It does not import https://hiltonroscoe.com/ns/gufo/xmlmedia# or
+# https://hiltonroscoe.com/ns/gufo/html#. A reasoned spine does not import
+# https://hiltonroscoe.com/ns/gufo/citation#.
+
+<https://hiltonroscoe.com/ns/gufo/mime#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/mime#> ,
+                <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dc:title "gUFO-MIME citation records"@en ;
+    rdfs:comment """
+        Citation records for editions that are not the edition this ontology models.
+        Bookkeeping only. Not part of the domain T-box on the spine.
+    """@en .
+
+# T2. Media types. Cited edition is RFC 2046. Modeled edition is RFC 7303.
+mime:rfc2046 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 2046, November 1996" ;
+    cit:modeledBy xmlmedia: ;
+    rdfs:label "RFC 2046"@en ;
+    rdfs:comment "Defines the media types this ontology axiomatizes. https://hiltonroscoe.com/ns/gufo/xmlmedia# models a later edition. Not an import."@en .
+
+xmlmedia: cit:modeledEdition "RFC 7303, July 2014" .
+
+# T2. text/html and application/xhtml+xml already exist in the HTML ontology.
+mime:rfc2854 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 2854, June 2000" ;
+    cit:modeledBy html: ;
+    rdfs:label "RFC 2854"@en ;
+    rdfs:comment "Registers text/html. That individual is html:textHtml. This ontology does not declare another."@en .
+
+mime:rfc3236 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 3236, January 2002" ;
+    cit:modeledBy html: ;
+    rdfs:label "RFC 3236"@en ;
+    rdfs:comment "Registers application/xhtml+xml. That individual is html:applicationXhtmlXml. This ontology does not declare another."@en .
+
+html: cit:modeledEdition "HTML5, W3C Recommendation, 28 October 2014" .
+
+# T4. Named documents with no construct that is a class of an ontology we import.
+mime:rfc822 a markup:ReferencedPublication ;
+    rdfs:label "RFC 822"@en ;
+    rdfs:comment "The message format MIME uses. No ontology of that edition is imported. mime:Message is not a subclass of a class from that document."@en .
+
+mime:rfc2048 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2048"@en ;
+    rdfs:comment "The obsoleted registration procedure. Not a modeled publication. RFC 6838 and RFC 4289 are the pinned editions. This ontology does not use markup:amends for that replacement."@en .
+
+mime:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    rdfs:comment "Requirement words. Markup already owns that vocabulary. This ontology does not axiomatize those words again."@en .
+
+mime:rfc3629 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3629"@en ;
+    rdfs:comment "UTF-8. Cited by the registration documents. No charset code-chart class is declared for it."@en .
+
+mime:ansiX34 a markup:ReferencedPublication ;
+    rdfs:label "US-ASCII"@en ;
+    rdfs:comment "The US-ASCII code chart. mime:usAscii is the charset individual named by the text/plain default. The code chart is not pinned and is not a class."@en .
+
+mime:rfc2616 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2616"@en ;
+    rdfs:comment "HTTP charset history cited by the text-type documents. No HTTP class is declared here."@en .
